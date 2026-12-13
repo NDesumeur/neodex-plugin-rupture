@@ -46,7 +46,7 @@ const BOSS_COL = { gardienne: 0xffd59a, veilleur: 0x9a7bff, reine: 0x8fe07a, arc
   chimere: 0xff5a3a, asterion: 0xd8904a, cronos: 0xffc040, sibylle: 0x7fa8ff, coeur: 0xff3a2a, astre: 0xffe08a, neant: 0xa070ff, sculpteur: 0x9fffd0,
   orateur: 0xffc070, pallas: 0x7fc8ff, contremaitre: 0xc8d4e8, argyra: 0xd8e4ff, champion_arene: 0xff8a5a, hippolyte: 0xff5a5a, roi_mort: 0x2fe0c8, psychopompe: 0x7fffe0 };
 const FINAL_TXT = { coeur: 'Le Cœur s\'est tu', astre: 'L\'Astre est éteint', neant: 'Le Néant est brisé', sculpteur: 'Le Sculpteur repose' };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s).replace(/[&<>\x22]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\x22": "&quot;" }[c]));   // \x22 : le guillemet, écrit ainsi pour que l'outil des traductions ne se perde pas dans le code compacté
 
 export default async function (ctx) {
   const view = ctx.view || document.body, tr = ctx.t || ((s, p) => p ? s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? '') : s), host = ctx.host;
@@ -288,7 +288,7 @@ export default async function (ctx) {
     try { const p = [...(navigator.getGamepads?.() || [])].find(p => p && p.connected); p?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: weak })?.catch?.(() => {}); } catch {}
   }
   // chaque état a sa vibration : [moteur lourd, moteur léger, durée en ms]
-  const RUMBLE = { bolt: [0.3, 0.6, 90], freeze: [0, 0.3, 60], iceburst: [0.4, 0.3, 120], ignite: [0, 0.15, 50], gust: [0, 0.35, 140], wave: [0.3, 0.3, 220], rock: [0.45, 0.1, 80],
+  const RUMBLE = { bolt: [0.3, 0.6, 90], freeze: [0, 0.3, 60], iceburst: [0.4, 0.3, 120], ignite: [0, 0.15, 50], gust: [0, 0.35, 140], flot: [0.3, 0.3, 220], rock: [0.45, 0.1, 80],
     bleed: [0.15, 0, 40], timestop: [0.6, 0, 300], rewind: [0.8, 0.8, 400], stone: [0.2, 0, 80], stonebreak: [0.6, 0.2, 140], aegis: [0.5, 0.2, 120], block: [0.4, 0.2, 90],
     dodge: [0, 0.12, 40], chilled: [0.1, 0.3, 100], poisoned: [0.25, 0, 120], death: [1, 1, 700], holy: [0.3, 0.3, 300] };
   let padPrev = {};
@@ -630,7 +630,7 @@ export default async function (ctx) {
     setMenuHero();
   }
   // après un achat la page est redessinée : on rend le focus au même bouton (clavier, manette)
-  function refocus(b) { const sel = [...b.attributes].filter(a => a.name.startsWith('data-') && a.name !== 'data-first').map(a => `[${a.name}="${a.value}"]`).join(''); paintMenu(); ($('ruPage').querySelector('button' + sel + ':not(:disabled)') || firstIn() || tabOf(page))?.focus(); }
+  function refocus(b) { const sel = [...b.attributes].filter(a => a.name.startsWith('data-') && a.name !== 'data-first').map(a => "[" + a.name + "=\"" + a.value + "\"]").join(''); paintMenu(); ($('ruPage').querySelector('button' + sel + ':not(:disabled)') || firstIn() || tabOf(page))?.focus(); }
   function buy(id) {
     const U = UPGRADES[id], up = heroUp(), lv = up[id] || 0, cost = U.cost[lv];
     if (lv >= U.cost.length || prog.dust < cost) return;
@@ -934,7 +934,7 @@ export default async function (ctx) {
         case 'ignite': break;
         // les quatre dieux de la 0.10 : la Marée, la Pierre, le Sang, le Temps
         case 'soak': puff(e.x, 1, e.z, 6, [0.45, 0.75, 1], 2, 0.35); break;
-        case 'wave': audio.gust(); rings.add(e.x, e.z, Math.min(e.r, 12), 0x3ab8e0); puff(e.x, 0.3, e.z, Math.min(40, 10 + e.r * 3), [0.5, 0.8, 1], 5, 0.6); break;
+        case 'flot': audio.gust(); rings.add(e.x, e.z, Math.min(e.r, 12), 0x3ab8e0); puff(e.x, 0.3, e.z, Math.min(40, 10 + e.r * 3), [0.5, 0.8, 1], 5, 0.6); break;
         case 'rock': shards.chip(e.x, 1.6, e.z, 'marbre', 0, 0, 5); puff(e.x, 0.2, e.z, 8, [0.7, 0.6, 0.48], 3, 0.5); rings.add(e.x, e.z, 1.4, 0xc8a070); break;
         case 'stone': rings.add(e.x, e.z, 1.3, 0xc8a070); puff(e.x, 1, e.z, 10, [0.75, 0.65, 0.5], 2, 0.4); break;
         case 'stonebreak': audio.block(); shards.chip(e.x, 1.2, e.z, 'marbre', 0, 0, 8); rings.add(e.x, e.z, 1.6, 0xc8a070); break;

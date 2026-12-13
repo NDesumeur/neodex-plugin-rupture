@@ -170,7 +170,7 @@ ok(a.evs.hit > 0 && a.evs.kill > 0 && a.evs.parry > 0 && a.evs.choice > 0 && a.e
     if (!(S.foes.reduce((a, F) => a + F.hp, 0) < hp0 || touched || S.foes.some(F => F.markT > S.f || F.st === 'stun' || F.burn > 0) || S.hero.veil > S.f)) bad.push(h + ':' + S.run.C.spc); }
   ok(new Set(spc).size === spc.length && !bad.length, `${spc.length} capacités spéciales, toutes différentes${bad.length ? ' — sans effet : ' + bad.join(', ') : ''}`); }
 // 0.10 : les quatre dieux de plus (la Marée, la Pierre, le Sang, le Temps) : leurs effets jouent en combat, sans erreur
-{ const want = { thalassa: ['soak', 'wave'], ghera: ['rock', 'stone'], haima: ['bleed'], chronia: ['slowed', 'timestop'] }, bad = [], seen = {}; let offers = 0;
+{ const want = { thalassa: ['soak', 'flot'], ghera: ['rock', 'stone'], haima: ['bleed'], chronia: ['slowed', 'timestop'] }, bad = [], seen = {}; let offers = 0;
   for (const god of Object.keys(want)) for (const meta of [false, true]) {
     const S = newRun(51 + offers, { start: 1 }); let r = 77; const rr = () => ((r = Math.imul(r, 48271) % 2147483647) & 0xffff) / 0x10000;
     for (const id in BLESS) if (BLESS[id].god === god && !!BLESS[id].meta === meta && (!BLESS[id].duo || !meta)) S.run.bless[id] = 4;

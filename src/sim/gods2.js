@@ -140,7 +140,7 @@ export function makeGods2(X) {
     area(S, x, z, 1.4, dmg * S.run.dmgMul, 'rock', F => { if (lv) burn(S, F, lv); if (bo && F.soakT > S.f && F.hp > 0) stop(S, F, bo); });
     if (te) bolt(S, x, z, 1, te * S.run.dmgMul, true);
   }
-  function wave(S, x, z, r, dmg) { ev(S, 'wave', { x, z, r }); for (const F of near(S, x, z, r)) { foeHit(S, F, dmg * S.run.dmgMul, F.x - x || 0.01, F.z - z, 9, 1, false, 'wave'); soak(S, F, 4); } }
+  function wave(S, x, z, r, dmg) { ev(S, 'flot', { x, z, r }); for (const F of near(S, x, z, r)) { foeHit(S, F, dmg * S.run.dmgMul, F.x - x || 0.01, F.z - z, 9, 1, false, 'wave'); soak(S, F, 4); } }
   const stone = (S, n = 1) => { const H = S.hero; H.stone = Math.min(n, (H.stone || 0) + 1); ev(S, 'stone', { x: H.x, z: H.z }); };
   return {
     soak, slow, bleed, rock, wave, stone,
@@ -186,14 +186,14 @@ export function makeGods2(X) {
     },
     dodge(S) {
       const H = S.hero;
-      const t = bval(S, 'tha_esquive'); if (t) { for (const F of near(S, H.x, H.z, 2.6)) { soak(S, F, 4); foeHit(S, F, t * S.run.dmgMul, F.x - H.x || 0.01, F.z - H.z, 6, 0, false, 'wave'); } ev(S, 'wave', { x: H.x, z: H.z, r: 2.6 }); }
+      const t = bval(S, 'tha_esquive'); if (t) { for (const F of near(S, H.x, H.z, 2.6)) { soak(S, F, 4); foeHit(S, F, t * S.run.dmgMul, F.x - H.x || 0.01, F.z - H.z, 6, 0, false, 'wave'); } ev(S, 'flot', { x: H.x, z: H.z, r: 2.6 }); }
       const g = bval(S, 'ghe_esquive'); if (g) S.haz.push({ kind: 'chute', x: H.x, z: H.z, r: 1.6, t: 0, tele: 30, dmg: 0, shadow: g * S.run.dmgMul });
       const h = bval(S, 'hai_esquive'); if (h) for (const F of near(S, H.x, H.z, 2.4)) bleed(S, F, h);
       const c = bval(S, 'chr_esquive'); if (c) { for (const F of near(S, H.x, H.z, 3.5)) slow(S, F, c); ev(S, 'timestop', { x: H.x, z: H.z, r: 3.5, soft: true }); }
     },
     parry(S, src) {
       const H = S.hero;
-      const t = bval(S, 'tha_parade'); if (t && src && src.hp > 0) { soak(S, src, 4); foeHit(S, src, t * S.run.dmgMul, src.x - H.x || 0.01, src.z - H.z, 14, 2, true, 'wave'); ev(S, 'wave', { x: src.x, z: src.z, r: 1.2 }); }
+      const t = bval(S, 'tha_parade'); if (t && src && src.hp > 0) { soak(S, src, 4); foeHit(S, src, t * S.run.dmgMul, src.x - H.x || 0.01, src.z - H.z, 14, 2, true, 'wave'); ev(S, 'flot', { x: src.x, z: src.z, r: 1.2 }); }
       const g = bval(S, 'ghe_parade'); if (g) stone(S, g);
       const h = bval(S, 'hai_parade'); if (h) heal(S, h);
       const c = bval(S, 'chr_parade'); if (c && H.scd > 0) H.scd = Math.round(H.scd * (1 - c / 100));
@@ -213,7 +213,7 @@ export function makeGods2(X) {
       S.room.sablier = true; const past = (H.hpHist || [])[0] ?? S.run.maxHp; H.hp = Math.max(Math.round(S.run.maxHp * v / 100), past); H.inv = 90; H.st = 'free'; ev(S, 'rewind', { x: H.x, z: H.z }); return true;
     },
     kill(S, F) {
-      const g = bval(S, 'tha_gerbe'); if (g && F.soakT > S.f) { ev(S, 'wave', { x: F.x, z: F.z, r: 2.4 }); area(S, F.x, F.z, 2.4, g * S.run.dmgMul, 'wave', G => soak(S, G, 3)); }
+      const g = bval(S, 'tha_gerbe'); if (g && F.soakT > S.f) { ev(S, 'flot', { x: F.x, z: F.z, r: 2.4 }); area(S, F.x, F.z, 2.4, g * S.run.dmgMul, 'wave', G => soak(S, G, 3)); }
       const e = bval(S, 'ghe_eboulis'); if (e) rock(S, F.x, F.z, e);
       const h = bval(S, 'hai_hemorragie'); if (h && F.bleedT > S.f) { ev(S, 'bleedburst', { x: F.x, z: F.z, r: 2.6 }); for (const G of near(S, F.x, F.z, 2.6)) bleed(S, G, h); }
     },
@@ -247,7 +247,7 @@ export function makeGods2(X) {
     boltAgain(S, x, z, r, dmg, strike) { const k = bval(S, 'duo_foudre_rep'); if (k) (S.later ||= []).push({ f: S.f + 60, x, z, r, dmg: dmg * k / 100, strike }); },
     chilled(S, F) { if (F.soakT > S.f && bval(S, 'duo_glace_vive') && F.hp > 0 && !(F.frozen > 0)) { F.soakT = 0; freeze(S, F, boss(F) ? 70 : 120); return true; } return false; },
     burned(S, F) {
-      if (F.soakT > S.f) { const v = bval(S, 'duo_buee'); if (v) { F.soakT = 0; ev(S, 'wave', { x: F.x, z: F.z, r: 2.4 }); area(S, F.x, F.z, 2.4, v * S.run.dmgMul, 'fire'); } }
+      if (F.soakT > S.f) { const v = bval(S, 'duo_buee'); if (v) { F.soakT = 0; ev(S, 'flot', { x: F.x, z: F.z, r: 2.4 }); area(S, F.x, F.z, 2.4, v * S.run.dmgMul, 'fire'); } }
       if (F.slowT > S.f) { const k = bval(S, 'duo_braise_lente'); if (k) { F.burn = Math.round(F.burn * (1 + k / 100)); F.burnD = Math.round(F.burnD * (1 + k / 200)); } }
     },
     gusted(S, F, x, z) {
