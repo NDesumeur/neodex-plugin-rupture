@@ -1,0 +1,616 @@
+/* Rupture : marbre gravé et or, lettres d'inscription antique. Rien du style pixel de NeoDex */
+.ruView{position:relative;overflow:hidden;background:#1a1612;--or:#e2b04a;--or2:#fff0c4;--pierre:#efe8dc;--encre:#2a2219;
+  font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+.ruView *{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif!important;box-sizing:border-box}
+.ruWrap{position:absolute;inset:0}
+.ruWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(30,18,6,.45))}
+.ruWrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:crosshair}
+.ruVig{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(255,200,90,.28) 80%,rgba(120,80,20,.55));mix-blend-mode:screen}
+.ruHurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(150,10,10,.55))}
+.ruFade{position:absolute;inset:0;pointer-events:none;opacity:0;background:#0d0a07;z-index:3}
+.ruGem{display:inline-block;width:.62em;height:.62em;margin-right:.35em;background:linear-gradient(135deg,#fff3c8,#e2b04a 55%,#8a5e14);transform:rotate(45deg) translateY(-.08em);box-shadow:0 0 6px rgba(255,200,90,.6)}
+
+/* ---- pendant la descente */
+.ruHud{position:absolute;inset:0;pointer-events:none;color:var(--pierre);text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.65)}
+.ruTop{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;gap:8px;max-width:46%;padding:8px 40px 10px 12px;background:radial-gradient(ellipse at 0 0,rgba(10,8,5,.55),transparent 75%)}
+.ruRoom{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--or2)}
+.ruBless{display:flex;flex-wrap:wrap;gap:5px}
+.ruBless span{font-size:12px;padding:2px 8px;border:1px solid var(--g);color:#fff;background:rgba(15,12,10,.55);box-shadow:inset 0 0 8px color-mix(in srgb,var(--g) 35%,transparent)}
+.ruDust{position:absolute;right:24px;top:18px;font-size:18px;color:var(--or2);letter-spacing:.08em}
+.ruWave{position:absolute;right:24px;top:46px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--or2);opacity:.85}
+.ruBottom{position:absolute;left:24px;bottom:22px;display:flex;flex-direction:column;gap:10px}
+.ruAbil{display:flex;gap:8px}
+.ruAb{position:relative;width:70px;height:28px;border:1px solid rgba(226,176,74,.6);background:rgba(20,15,10,.6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ruAb b{position:relative;z-index:1;font-size:11px;font-weight:normal;letter-spacing:.06em}
+.ruAb i{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
+.ruAb.ready{border-color:var(--or);box-shadow:0 0 8px rgba(226,176,74,.45)}
+.ruLifeRow{display:flex;align-items:center;gap:14px}
+.ruLife{position:relative;width:min(340px,34vw);height:16px;background:rgba(20,15,10,.7);border:2px solid var(--or);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.5)}
+.ruLife::before,.ruLife::after{content:"";position:absolute;top:50%;width:9px;height:9px;background:var(--or);transform:translateY(-50%) rotate(45deg)}
+.ruLife::before{left:-7px}.ruLife::after{right:-7px}
+.ruLifeRow span{font-size:14px;letter-spacing:.1em;color:var(--or2);white-space:nowrap}
+.ruLifeIn,.ruLifeLag{position:absolute;left:0;top:0;bottom:0}
+.ruLifeIn{background:linear-gradient(#f7eee0,#cfc4b2);transition:width .08s}
+.ruLifeLag{background:#b8862e}
+.ruBoss{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(560px,56vw);text-align:center}
+.ruBoss span{display:block;font-size:16px;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+.ruBossBar{position:relative;height:12px;border:2px solid var(--or);background:rgba(20,15,10,.75)}
+.ruBossBar .ruLifeIn{background:linear-gradient(#fff4dc,#d9b56a)}
+.ruBossBar .ruLifeLag{background:#8a3a1a}
+.ruPrompt{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:17px;letter-spacing:.25em;text-transform:uppercase;color:var(--or2);animation:ruPulse 1.6s ease-in-out infinite}
+.ruPrompt:empty{display:none}
+.ruPromptD{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:15px;color:#f3e6c8;text-shadow:0 1px 3px #000}
+.ruPromptD:empty{display:none}
+@keyframes ruPulse{50%{opacity:.55}}
+.ruBig{position:absolute;left:0;right:0;top:20%;text-align:center;pointer-events:none;opacity:0;z-index:2}
+.ruBig b{display:block;font-size:clamp(26px,3.6vw,50px);font-weight:normal;letter-spacing:.28em;text-transform:uppercase;color:var(--or2);text-shadow:0 0 18px rgba(255,190,80,.6),0 2px 4px rgba(0,0,0,.8)}
+.ruBig.on{animation:ruBig 1.6s ease-out forwards}
+@keyframes ruBig{0%{opacity:0;transform:scale(1.15)}12%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+
+/* ---- les écrans */
+.ruOver{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--pierre);z-index:4;
+  background:radial-gradient(ellipse at center,rgba(20,14,8,.35),rgba(12,9,6,.86));text-align:center;padding:24px;overflow:auto}
+.ruOver[hidden]{display:none}
+.ruOver h1{margin:0;font-size:clamp(48px,8vw,108px);font-weight:normal;letter-spacing:.32em;padding-left:.32em;line-height:1;
+  text-shadow:0 0 1px #fff,0 3px 0 #a89c88,0 6px 18px rgba(0,0,0,.7);background:linear-gradient(#fffaf0,#cdbfa6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ruOver h2{margin:0;font-size:clamp(30px,4.4vw,58px);font-weight:normal;letter-spacing:.26em;padding-left:.26em;color:var(--or2);text-shadow:0 0 16px rgba(255,190,80,.5)}
+.ruOver h3{margin:0 0 10px;font-size:14px;font-weight:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+.ruSub{margin:0;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.ruHint{margin:0;font-size:13px;opacity:.75}
+.ruBtn{margin-top:8px;padding:12px 34px;font:inherit;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--encre);background:linear-gradient(#f6d27a,#c9932f);
+  border:1px solid #fff0c4;box-shadow:0 0 0 3px rgba(226,176,74,.25),0 6px 18px rgba(0,0,0,.5);cursor:pointer}
+.ruBtn:hover,.ruBtn:focus-visible{filter:brightness(1.12);outline:none}
+.ruBtn.sec{background:transparent;color:var(--or2);border-color:var(--or)}
+.ruCols{display:flex;gap:22px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin-top:8px;max-width:1100px}
+.ruPanel{background:rgba(18,13,9,.72);border:1px solid rgba(226,176,74,.45);padding:18px 20px;text-align:left;width:min(480px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ruSide{width:min(440px,92vw)}
+.ruDustBig{margin:0 0 12px;font-size:26px;color:var(--or2)}
+.ruDustBig small{font-size:13px;letter-spacing:.12em;color:var(--or);margin-left:6px}
+.ruUps{display:flex;flex-direction:column;gap:8px}
+.ruUp{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid rgba(226,176,74,.22);background:rgba(255,240,200,.03)}
+.ruUp b{display:block;font-weight:normal;font-size:16px;color:var(--or2)}
+.ruUp span{display:block;font-size:13px;opacity:.85}
+.ruUp em{display:flex;gap:4px;margin-top:4px}
+.ruUp em i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--or)}
+.ruUp em i.on{background:var(--or)}
+.ruUp button{flex:none;min-width:74px;font:inherit;font-size:15px;padding:6px 10px;color:var(--encre);background:linear-gradient(#f6d27a,#c9932f);border:1px solid #fff0c4;cursor:pointer}
+.ruUp button:disabled{background:transparent;color:rgba(239,232,220,.45);border-color:rgba(226,176,74,.3);cursor:default}
+.ruUp.max button{color:var(--or)}
+.ruKeys{display:grid;grid-template-columns:1fr;gap:7px 16px;margin:0 0 8px;font-size:14px;text-align:left}
+.ruKeys kbd{background:rgba(20,15,10,.55)!important;box-shadow:none!important;border-radius:0!important;display:inline-block;min-width:30px;margin-right:6px;padding:1px 7px;border:1px solid var(--or);color:var(--or2);font-family:inherit;font-size:12px;text-align:center}
+.ruStats{margin:0;font-size:14px;opacity:.9;line-height:1.5}
+.ruSide h3+.ruKeys{margin-top:0}
+.ruSide .ruHint{margin-bottom:16px}
+.ruQual{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:14px;letter-spacing:.08em}
+.ruQual span{margin:0 6px 0 10px;color:var(--or)}
+.ruQual button{font:inherit;font-size:13px;padding:5px 12px;color:var(--pierre);background:transparent;border:1px solid rgba(226,176,74,.5);cursor:pointer}
+.ruQual button.on{background:var(--or);color:var(--encre)}
+.ruQual input[type=range]{accent-color:#e2b04a;width:110px}
+.ruQual input[type=checkbox]{accent-color:#e2b04a}
+.ruPauseBless{max-width:640px;text-align:left;margin-top:12px}
+.ruPauseBless p{margin:4px 0;font-size:13px;padding-left:10px;border-left:3px solid var(--g)}
+.ruPauseBless b{font-weight:normal;color:var(--or2)}
+.ruEndD{margin:4px 0 0;font-size:22px;color:var(--or2)}
+.ruEndD small{font-size:13px;color:var(--or);letter-spacing:.1em}
+
+/* ---- le choix d'une bénédiction */
+.ruCards{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:12px 0 6px}
+.ruCard{position:relative;width:min(250px,80vw);min-height:230px;padding:26px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;
+  font:inherit;color:var(--pierre);background:linear-gradient(180deg,rgba(30,24,18,.92),rgba(14,11,8,.95));border:1px solid var(--g);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px color-mix(in srgb,var(--g) 30%,transparent),0 12px 30px rgba(0,0,0,.5);transition:transform .12s}
+.ruCard:hover{--lift:-8px;outline:none;box-shadow:0 0 0 2px var(--g),0 0 34px color-mix(in srgb,var(--g) 55%,transparent)}
+.ruCard kbd{position:absolute;top:8px;left:10px;background:none!important;box-shadow:none!important;border:1px solid var(--g);color:var(--g);font-size:12px;padding:0 6px;border-radius:0!important}
+.ruCard b{font-weight:normal;font-size:20px;color:#fff;letter-spacing:.04em}
+.ruCard em{font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.ruCard.r2 em{color:#ffd27a}.ruCard.r3 em,.ruCard.r4 em{color:#ff9f5a}
+.ruCard.r3{border-width:2px}
+.ruCard span{font-size:14px;line-height:1.45;opacity:.92}
+.ruSlot{margin:0;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--or)}
+.ruRep{margin:auto 0 0;font-size:12px;color:#ffb27a}
+.ruRep small{display:block;margin-top:3px;font-size:11px;color:#c9b8a6;opacity:.85}.ruRep.up{color:#bfe8a0}
+.kw{text-decoration:none;font-weight:600;border-bottom:1px dotted currentColor;cursor:help}.k-eau{color:#6fd0f0}.k-sang{color:#ff6a7a}.k-temps{color:#f0dc90}.k-givre{color:#bfe8ff}.k-feu{color:#ffa04a}.k-or{color:#ffd24a}.k-pierre{color:#d8b080}
+
+/* ---- le menu : une barre d'onglets en haut, la page dessous à gauche, le héros dans le temple à droite, l'aide en bas */
+.ruMenu{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;text-align:left;overflow:hidden;
+  background:linear-gradient(90deg,rgba(10,8,5,.9) 0,rgba(10,8,5,.72) 38%,rgba(10,8,5,.1) 64%,rgba(10,8,5,0) 80%),linear-gradient(0deg,rgba(10,8,5,.75) 0,transparent 30%)}
+.ruTopBar{flex:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:0 34px;height:62px;
+  background:linear-gradient(rgba(8,6,4,.92),rgba(8,6,4,.55));border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(226,176,74,.7) 20%,rgba(226,176,74,.7) 80%,transparent) 1}
+.ruLogo{font-size:24px;letter-spacing:.42em;background:linear-gradient(#fffaf0,#d8b46a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.ruTabs{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.ruTab{all:unset;position:relative;padding:20px 13px 19px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,232,220,.58);cursor:pointer;white-space:nowrap;transition:color .15s}
+.ruTab::after{content:"";position:absolute;left:50%;bottom:-1px;width:0;height:2px;background:var(--or);box-shadow:0 0 10px rgba(255,190,80,.8);transform:translateX(-50%);transition:width .18s}
+.ruTab:hover{color:var(--pierre)}
+.ruTab.on{color:var(--or2);text-shadow:0 0 12px rgba(255,190,80,.5)}
+.ruTab.on::after{width:calc(100% - 20px)}
+.ruTab:focus{outline:none;background:rgba(226,176,74,.12)}
+.ruTabs .ruG,.ruTabs kbd{margin:0 6px}
+.ruPurse{display:flex;gap:18px;font-size:19px;color:var(--or2);white-space:nowrap}
+.ruMenuBody{flex:1;min-height:0;display:flex;align-items:flex-start;padding:26px 40px 14px;overflow:hidden}
+.ruMenu[data-page=jouer] .ruMenuBody{align-items:flex-end;padding-bottom:22px}
+/* la page « Jouer » : le nom du héros en grand, son arme, la route des étages, le bouton */
+.ruPlay{max-width:820px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;animation:ruIn .35s ease-out}
+@keyframes ruIn{from{opacity:0;transform:translateY(10px)}}
+.ruKicker{margin:0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+.ruHeroN{margin:0!important;padding:0!important;font-size:clamp(46px,6.4vw,92px)!important;line-height:.95;letter-spacing:.06em!important;text-shadow:none!important;
+  background:linear-gradient(#fffaf0 30%,#c9b48e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))}
+.ruHeroN em{display:block;margin-top:6px;font-size:.24em;font-style:italic;letter-spacing:.3em;-webkit-text-fill-color:var(--or);text-transform:uppercase}
+.ruLoad{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;letter-spacing:.12em;color:var(--pierre)}
+.ruLoad span+span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:14px;background:var(--or);transform:rotate(45deg) translateY(-2px)}
+.ruLoad .ruFv{color:#ff9f5a}
+.ruLoad .ruDon{color:#bcd8ff;font-style:italic}
+.ruGoB{all:unset;display:inline-flex;align-items:center;gap:14px;margin:10px 0 6px;padding:16px 46px;font-size:20px;letter-spacing:.34em;text-transform:uppercase;cursor:pointer;
+  color:var(--encre);background:linear-gradient(#f9dc8c,#c9932f);border:1px solid #fff0c4;box-shadow:0 0 0 4px rgba(226,176,74,.22),0 10px 28px rgba(0,0,0,.55);transition:transform .12s,filter .12s}
+.ruGoB:focus{outline:2px solid #fff0c4!important;outline-offset:3px}
+.ruGoB:hover,.ruGoB:focus{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 0 0 4px rgba(255,240,196,.55),0 0 30px rgba(255,190,80,.5),0 10px 28px rgba(0,0,0,.55)}
+.ruRoute{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;max-width:100%}
+.ruRoute div{width:86px;padding:7px 8px;border:1px solid rgba(226,176,74,.18);background:rgba(10,8,5,.45);opacity:.5}
+.ruRoute div.on{opacity:1;border-color:rgba(226,176,74,.55)}
+.ruRoute div.won{background:rgba(226,176,74,.12)}
+.ruRoute div.fin{border-color:rgba(176,122,255,.35)}
+.ruRoute div.fin.on{border-color:#b07aff;box-shadow:0 0 12px rgba(176,122,255,.35)}
+.ruRoute b{display:block;font-weight:normal;font-size:15px;color:var(--or)}
+.ruRoute div.fin b{color:#c8a8ff}
+.ruRoute span{display:block;font-size:11px;line-height:1.25;color:var(--or2)}
+.ruRoute em{display:block;font-style:normal;font-size:10px;opacity:.7;margin-top:2px}
+.ruSep{width:1px;background:linear-gradient(transparent,rgba(176,122,255,.7),transparent);margin:0 4px}
+/* les autres pages : un panneau de verre fumé à gauche */
+.ruMenuBody .ruPanel{width:min(640px,100%);max-height:100%;overflow:auto;padding:20px 22px;animation:ruIn .25s ease-out;scrollbar-width:thin;scrollbar-color:rgba(226,176,74,.5) transparent;
+  background:linear-gradient(180deg,rgba(18,13,9,.86),rgba(14,10,7,.78));backdrop-filter:blur(3px)}
+.ruPanel>h3:not(:first-child){margin-top:18px}
+.ruPanel .ruHint{margin-bottom:12px;line-height:1.45}
+/* les héros : trois cartes */
+.ruChars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ruChar{all:unset;display:flex;flex-direction:column;gap:5px;padding:14px 14px 12px;cursor:pointer;border:1px solid rgba(226,176,74,.3);background:rgba(255,240,200,.03);transition:transform .12s,border-color .12s}
+.ruChar b{font-weight:normal;font-size:22px;color:#fff;letter-spacing:.04em}
+.ruChar em{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-bottom:4px}
+.ruChar>span{font-size:12px;line-height:1.45;opacity:.85;margin-top:4px}
+.ruChar small{margin-top:auto;padding-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--or2)}
+.ruChar.on{border-color:var(--or);background:rgba(226,176,74,.1);box-shadow:inset 0 0 22px rgba(226,176,74,.12)}
+.ruChar.lock{opacity:.55}
+.ruChar.lock small{color:#ff9f5a;text-transform:none;letter-spacing:.04em}
+.ruChar:hover,.ruChar:focus{transform:translateY(-4px);border-color:#fff0c4;outline:none}
+.ruBar{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em}
+.ruBar span{width:62px;flex:none;opacity:.8}
+.ruBar i{flex:1;height:5px;background:rgba(255,255,255,.08)}
+.ruBar u{display:block;height:100%;background:linear-gradient(90deg,#c9932f,#ffe2a0)}
+/* la barre d'aide en bas */
+.ruHints{flex:none;display:flex;gap:26px;justify-content:flex-end;padding:10px 34px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,232,220,.75)}
+.ruHints span{display:inline-flex;align-items:center;gap:7px}
+.ruHints .pad{gap:7px}
+/* les touches : le clavier (kbd) ou la manette (pastilles de couleur) ; la vue porte la classe ruPad quand on joue à la manette */
+.ruView .pad{display:none}
+.ruView.ruPad .pad{display:inline-flex}
+.ruView.ruPad div.pad{display:block}
+.ruView.ruPad .kb{display:none}
+.ruView kbd{background:rgba(20,15,10,.55)!important;box-shadow:none!important;border-radius:0!important;display:inline-block;min-width:26px;padding:1px 7px;border:1px solid var(--or);color:var(--or2);font-family:inherit;font-size:11px;text-align:center;letter-spacing:.06em}
+.ruG{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-style:normal;font-size:11px;font-weight:bold;letter-spacing:0!important;
+  color:#fff;background:#3a3631;border:1px solid rgba(255,255,255,.35);box-shadow:0 1px 3px rgba(0,0,0,.6);text-transform:none;text-shadow:none}
+.ruGA{background:#3d8f3a}.ruGB{background:#b8382f}.ruGX{background:#2f6fb8}.ruGY{background:#c79a1e}
+.ruGLB,.ruGRB,.ruGLT,.ruGRT{border-radius:5px;min-width:30px}
+.ruGoB .ruG{width:28px;height:28px;font-size:14px}
+.ruKeys{grid-template-columns:1fr 1fr}
+.ruKeys .ruG{margin-right:3px}
+/* les capacités : leur touche sous le nom */
+.ruAb{width:92px;height:40px;flex-direction:column;gap:2px}
+.ruAb kbd,.ruAb .ruG{position:relative;z-index:1;font-size:10px}
+.ruAb .ruG{height:17px;min-width:17px}
+.ruRage{border-color:#7fc8ff;box-shadow:0 0 12px rgba(127,200,255,.55)}
+.ruRage[hidden],.ruAct[hidden]{display:none}
+.ruShard{display:inline-block;width:.5em;height:.8em;margin-right:.35em;background:linear-gradient(160deg,#ffd0dc,#e0405e 55%,#6a0f22);clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);filter:drop-shadow(0 0 4px rgba(255,80,110,.6));vertical-align:-.05em}
+.ruBtns{display:flex;gap:6px;flex:none}
+.ruUp small{display:block;font-size:12px;color:var(--or);margin-top:3px}
+.ruUp.eq{border-color:var(--or);background:rgba(226,176,74,.08)}
+.ruUp button.eq{background:transparent;color:var(--or2);border-color:var(--or)}
+.ruUp button:focus,.ruQual button:focus,.ruFvPick button:focus,.ruQual input:focus,.ruBtn:focus{outline:2px solid #fff0c4;outline-offset:2px}
+.ruFvPick{display:flex;align-items:center;gap:18px;margin:8px 0}
+.ruFvPick b{font-weight:normal;font-size:42px;color:#ff9f5a;min-width:60px;text-align:center}
+.ruFvPick button{font:inherit;font-size:22px;width:44px;height:44px;color:var(--encre);background:linear-gradient(#f6d27a,#c9932f);border:1px solid #fff0c4;cursor:pointer}
+.ruFvPick button:disabled{background:transparent;color:rgba(239,232,220,.35);border-color:rgba(226,176,74,.25);cursor:default}
+.ruFvList p{margin:4px 0;font-size:13px;opacity:.45;padding-left:10px;border-left:2px solid rgba(226,176,74,.3)}
+.ruFvList p.on{opacity:1;border-left-color:#ff9f5a}
+.ruFvList b{font-weight:normal;color:var(--or2);margin-right:6px}
+.ruCodex{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ruCodex div{padding:8px 10px;border:1px solid rgba(226,176,74,.25);background:rgba(255,240,200,.03)}
+.ruCodex div.boss{border-color:rgba(255,159,90,.6)}
+.ruCodex div.fin{border-color:rgba(176,122,255,.6)}
+.ruCodex div.no{opacity:.35}
+.ruCodex b{display:block;font-weight:normal;color:var(--or2)}
+.ruCodex em{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--or);margin:2px 0}
+.ruCodex span{font-size:12px;opacity:.85;line-height:1.4}
+.ruCodexB p{margin:5px 0;font-size:13px;padding-left:10px;border-left:3px solid var(--g);line-height:1.5}
+.ruCodexB b{font-weight:normal;color:var(--g);margin-right:6px}
+.ruSet .ruQual{justify-content:flex-start;flex-wrap:wrap}
+.ruSet .ruQual span{margin-left:0;min-width:70px}
+#ruPause .ruSet{display:flex;flex-direction:column;align-items:center}
+.ruRoom small{display:block;font-size:11px;letter-spacing:.25em;color:var(--or2);margin-bottom:3px;opacity:.85}
+.ruBig small{display:block;margin-top:6px;font-size:14px;letter-spacing:.4em;text-transform:uppercase;color:var(--or)}
+.ruEndN{margin:0;display:flex;flex-direction:column;gap:4px;font-size:15px;color:#ff9f5a;letter-spacing:.06em}
+.ruEndN:empty{display:none}
+.ruCard:focus{--lift:-8px;outline:none;box-shadow:0 0 0 2px var(--g),0 0 34px color-mix(in srgb,var(--g) 55%,transparent)}
+@media (max-width:980px){ .ruLogo{display:none} .ruTopBar{grid-template-columns:1fr auto;padding:0 16px} .ruTabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none} .ruTab{padding:20px 9px 19px;letter-spacing:.14em} }
+@media (max-width:860px){
+  .ruMenu{background:rgba(10,8,5,.82)}
+  .ruMenuBody{padding:16px;overflow:auto}
+  .ruMenuBody .ruPanel{max-height:none}
+  .ruChars,.ruCodex,.ruKeys{grid-template-columns:1fr}
+  .ruHints{justify-content:center;gap:14px;padding:8px 12px}
+  .ruRoute div{width:76px}
+}
+@media (max-height:620px){ .ruTopBar{height:48px} .ruTab{padding:13px 10px 12px} .ruMenuBody{padding-top:12px} .ruHeroN{font-size:clamp(34px,5vw,60px)!important} .ruGoB{padding:11px 34px;margin:4px 0} .ruHints{padding:6px 20px 8px} }
+@media (max-width:1100px){ .ruTab{padding-left:8px;padding-right:8px;font-size:12px;letter-spacing:.12em} .ruPurse{gap:12px;font-size:17px} }
+@media (max-width:1000px){ .ruBoss{left:auto;right:16px;transform:none;top:46px;width:44vw;text-align:right} .ruBoss span{font-size:13px;letter-spacing:.18em} .ruTop{max-width:50%} }
+.ruRelicS{border-style:double!important;border-width:3px!important;color:#ffe8a0!important}
+.ruRelicI{width:26px;height:26px;margin-bottom:2px;background:linear-gradient(135deg,#fff3c8,#e2b04a 55%,#8a5e14);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);filter:drop-shadow(0 0 8px rgba(255,210,74,.8))}
+.ruCodexB p b[title]{cursor:help}
+.ruChar .ruCharW{font-size:12px;color:#e8c77a;opacity:.9;margin-top:2px}
+.ruCodex .ruAff { display: flex; gap: 4px; margin-top: 4px; }
+.ruCodex .ruAff u { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--c); opacity: .35; }
+.ruCodex .ruAff u.on { background: var(--c); opacity: 1; box-shadow: 0 0 6px var(--c); }
+.ruCard.p-diable{border-color:rgba(255,74,58,.7)!important;background:linear-gradient(180deg,rgba(80,10,8,.55),rgba(20,4,4,.6))!important}
+.ruCard.p-ange{border-color:rgba(191,228,255,.8)!important;background:linear-gradient(180deg,rgba(220,240,255,.18),rgba(40,60,90,.4))!important}
+.ruCard.ruSkip{opacity:.8}
+
+/* ---- la plaque du héros (0.7) : médaillon, vie gravée, losanges d'esquive, capacités en cercles qui se remplissent */
+.ruBottom{left:20px;bottom:18px;gap:12px}
+.ruPlate{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:linear-gradient(90deg,rgba(12,9,6,.78),rgba(12,9,6,.35) 85%,transparent);border-left:2px solid var(--or)}
+.ruMed{--p:100%;position:relative;width:58px;height:58px;border-radius:50%;flex:none;background:conic-gradient(from 180deg,#f3e3c0 var(--p),rgba(60,20,14,.85) var(--p));padding:4px;box-shadow:0 0 0 2px var(--or),0 0 14px rgba(226,176,74,.35)}
+.ruMed b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2e22,#14100b);color:var(--or2);font-size:26px;font-weight:normal;box-shadow:inset 0 0 0 1px rgba(226,176,74,.6)}
+.ruPlateR{display:flex;flex-direction:column;gap:7px}
+.ruLife{width:min(360px,36vw);height:18px;border-width:1px;background:linear-gradient(#0e0b08,#241b12)}
+.ruLifeIn{background:linear-gradient(#fffaf0,#e9dcc4 45%,#bfae90);box-shadow:inset 0 -3px 6px rgba(120,90,40,.35)}
+.ruLifeLag{background:linear-gradient(#e0a84a,#a0601e)}
+.ruTicks{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent calc(100% - 1px),rgba(40,28,14,.55) calc(100% - 1px));pointer-events:none}
+.ruLife.low .ruLifeIn{background:linear-gradient(#ffd0c0,#e0604a 50%,#a02a1a);animation:ruLow .7s ease-in-out infinite}
+.ruLife.heal{animation:ruHeal .5s ease-out}
+@keyframes ruLow{50%{filter:brightness(1.5)}}
+@keyframes ruHeal{0%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 18px 4px rgba(140,255,160,.8)}}
+.ruLifeRow span{font-size:15px}
+.ruPips{display:flex;gap:7px;padding-left:3px}
+.ruPips i{--p:0%;width:11px;height:11px;transform:rotate(45deg);border:1px solid var(--or);background:rgba(20,15,10,.7)}
+.ruPips i.on{background:linear-gradient(135deg,#fff3c8,#e2b04a);box-shadow:0 0 8px rgba(255,210,110,.7)}
+.ruPips i.fill{background:linear-gradient(0deg,rgba(226,176,74,.75) var(--p),rgba(20,15,10,.7) var(--p))}
+.ruAbil{gap:14px;padding-left:4px}
+.ruAb{width:auto;height:auto;border:0;background:none;flex-direction:column;gap:3px;overflow:visible}
+.ruAb .ruRing{--p:100%;position:relative;width:46px;height:46px;border-radius:50%;padding:3px;background:conic-gradient(var(--or) var(--p),rgba(10,8,6,.75) var(--p));box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.ruAb svg{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2e22,#100c08);padding:9px;fill:none;stroke:#8a7a62;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ruAb.ready svg{stroke:var(--or2);filter:drop-shadow(0 0 4px rgba(255,210,110,.8))}
+.ruAb.ready .ruRing{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 12px rgba(226,176,74,.55)}
+.ruAb em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000}
+.ruAb b{font-size:11px;letter-spacing:.08em;color:var(--or2)}
+.ruAb.pop .ruRing{animation:ruPop .35s ease-out}
+@keyframes ruPop{40%{transform:scale(1.18)}}
+.ruAb.ready{box-shadow:none}
+.ruRage .ruRing{background:conic-gradient(#ff7a4a var(--p),rgba(10,8,6,.75) var(--p))}
+.ruBoss span{font-size:17px;letter-spacing:.35em}
+.ruBossBar{height:14px;border-width:1px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 18px rgba(255,120,60,.25)}
+.ruBossBar::before,.ruBossBar::after{content:"";position:absolute;top:50%;width:12px;height:12px;background:var(--or);transform:translateY(-50%) rotate(45deg);z-index:1}
+.ruBossBar::before{left:-8px}.ruBossBar::after{right:-8px}
+
+/* ---- bandeau 0.7.1 : chemin de l'étage, médaillons de reliques, compteur de statues, plaque qui tremble sous les coups */
+.ruPath{display:flex;align-items:center;gap:6px}
+.ruPath i{width:9px;height:9px;transform:rotate(45deg);border:1px solid rgba(226,176,74,.6);background:rgba(15,12,10,.6)}
+.ruPath i.done{background:var(--or);border-color:var(--or)}
+.ruPath i.now,.ruPath b.now{background:#fff3c8;border-color:#fff3c8;box-shadow:0 0 10px rgba(255,220,140,.9);animation:ruNow 1.4s ease-in-out infinite}
+.ruPath b{width:16px;height:11px;margin-left:4px;background:rgba(226,176,74,.55);clip-path:polygon(0 100%,0 20%,25% 60%,50% 0,75% 60%,100% 20%,100% 100%)}
+@keyframes ruNow{50%{opacity:.55}}
+.ruRelics{display:flex;flex-wrap:wrap;gap:5px;max-width:420px}
+.ruRelics span{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#2a2016;background:radial-gradient(circle at 35% 30%,#fff,#d8ccb4);box-shadow:0 0 0 1px var(--or),0 2px 4px rgba(0,0,0,.5)}
+.ruRelics span.p-diable{color:#ffd8cc;background:radial-gradient(circle at 35% 30%,#c0392b,#4a0d08);box-shadow:0 0 0 1px #ff6a4a,0 0 8px rgba(255,80,50,.5)}
+.ruRelics span.p-ange{color:#fff;background:radial-gradient(circle at 35% 30%,#d8ecff,#5a8ac8);box-shadow:0 0 0 1px #bfe0ff,0 0 8px rgba(160,210,255,.6)}
+.ruRelics span.p-boutique{color:#3a2a08;background:radial-gradient(circle at 35% 30%,#fff3c8,#c99a3a)}
+.ruRelics span.syn{animation:ruSyn 1.6s ease-in-out infinite}
+@keyframes ruSyn{50%{box-shadow:0 0 0 2px #fff3c8,0 0 14px rgba(255,220,140,.95)}}
+.ruDust{padding:4px 12px;background:linear-gradient(270deg,rgba(12,9,6,.7),transparent);border-right:2px solid var(--or)}
+.ruFoes{position:absolute;right:24px;top:56px;display:flex;align-items:center;gap:8px;padding:4px 12px;background:linear-gradient(270deg,rgba(40,10,6,.7),transparent);border-right:2px solid #e0604a;color:#ffd8cc}
+.ruFoes i{width:12px;height:16px;background:#e0b0a0;clip-path:polygon(50% 0,80% 18%,70% 40%,100% 100%,0 100%,30% 40%,20% 18%)}
+.ruFoes b{font-size:20px;font-weight:normal}
+.ruFoes small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.ruPlate.hit{animation:ruShake .32s ease-out}
+.ruPlate.hit .ruMed{box-shadow:0 0 0 2px #ff6a4a,0 0 20px rgba(255,80,50,.8)}
+@keyframes ruShake{20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* chiffres de dégâts : blancs, plus gros pour les coups lourds, dorés et marqués pour les critiques, petits pour les familiers */
+.ruNums{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ruNums b{position:absolute;left:0;top:0;font-size:20px;font-weight:normal;color:#fff;text-shadow:0 0 3px #000,0 2px 4px rgba(0,0,0,.8);letter-spacing:.02em;will-change:transform}
+.ruNums b.heavy{font-size:26px;color:#ffe8c0}
+.ruNums b.crit{font-size:34px;color:#ffd24a;text-shadow:0 0 10px rgba(255,180,40,.9),0 2px 4px #000}
+.ruNums b.small{font-size:14px;color:#cfe8ff;opacity:.9}
+
+/* ---- la barre de vie (0.8) : un bandeau incliné, rubis sous un cadre d'or, les chiffres dedans, le nom du héros au-dessus */
+.ruPlate{display:block;padding:0;background:none;border:0}
+.ruPlate .ruMed,.ruPlateR{display:contents}
+.ruHname{display:flex;align-items:baseline;gap:10px;margin:0 0 6px 14px;color:var(--or2);text-shadow:0 1px 3px #000}
+.ruHname b{font-size:22px;font-weight:normal;color:#fff3c8}
+.ruHname span{font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+.ruHname .ruPips{margin-left:8px;padding:0;align-self:center}
+.ruHp{position:relative;width:min(440px,40vw);height:30px;transform:skewX(-18deg);padding:3px;background:linear-gradient(#f6dc94,#b07a26 50%,#f0cd78);box-shadow:0 0 0 1px #2a1a08,0 6px 14px rgba(0,0,0,.6)}
+.ruHpIn{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#120808,#2a1010);box-shadow:inset 0 0 0 1px rgba(0,0,0,.8)}
+.ruHp .ruLifeIn,.ruHp .ruLifeLag{position:absolute;left:0;top:0;bottom:0;transition:none}
+.ruHp .ruLifeIn{background:linear-gradient(#ff8a7a,#d8262a 38%,#8a0c14 78%,#5a060c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset -2px 0 0 #ffb0a0}
+.ruHp .ruLifeLag{background:linear-gradient(#fff,#ffd8b0)}
+.ruHp .ruTicks{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent calc(100% - 2px),rgba(10,0,0,.55) calc(100% - 2px))}
+.ruShine{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:ruShine 3.2s linear infinite}
+@keyframes ruShine{from{left:-35%}to{left:120%}}
+.ruHp span{position:absolute;left:16px;top:50%;transform:translateY(-50%) skewX(18deg);font-size:17px;color:#fff;letter-spacing:.06em;text-shadow:0 0 3px #000,0 1px 2px #000}
+.ruHp.low{animation:ruLowHp .8s ease-in-out infinite}
+.ruHp.low .ruLifeIn{background:linear-gradient(#ffb0a0,#ff3a2a 40%,#a00a10)}
+@keyframes ruLowHp{50%{box-shadow:0 0 0 1px #2a1a08,0 0 22px 4px rgba(255,40,30,.75)}}
+.ruHp.heal{animation:ruHealHp .5s ease-out}
+@keyframes ruHealHp{0%{box-shadow:0 0 0 1px #2a1a08,0 0 22px 6px rgba(120,255,150,.85)}}
+.ruPlate.hit .ruHp{animation:ruHitHp .32s ease-out}
+@keyframes ruHitHp{0%{filter:brightness(2.2)}}
+.ruPlate.hit .ruMed{box-shadow:none}
+
+/* le Codex des reliques */
+.ruRcH{margin:16px 0 8px;font-weight:normal;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--or2)}
+.ruRcH small{opacity:.7;letter-spacing:.1em;margin-left:6px}
+.ruRcH.p-diable{color:#ff8a70}.ruRcH.p-ange{color:#a8d4ff}.ruRcH.p-fam{color:#b8f0c0}
+.ruRcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ruRc{position:relative;padding:10px 10px 10px 48px;min-height:64px;background:linear-gradient(135deg,rgba(30,24,16,.85),rgba(14,11,8,.85));border:1px solid rgba(226,176,74,.45)}
+.ruRc i{position:absolute;left:10px;top:12px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#2a2016;background:radial-gradient(circle at 35% 30%,#fff,#d8ccb4);box-shadow:0 0 0 1px var(--or)}
+.ruRc b{display:block;font-weight:normal;font-size:14px;color:#fff3dc;margin-bottom:3px}
+.ruRc p{margin:0;font-size:12px;line-height:1.35;color:#d8ccb4}
+.ruRc p.pair{color:var(--or2);margin-bottom:3px}
+.ruRc small{display:block;margin-top:4px;font-size:11px;color:#ff9a80}
+.ruRc.p-diable{border-color:rgba(255,90,60,.6)}.ruRc.p-diable i{color:#ffd8cc;background:radial-gradient(circle at 35% 30%,#c0392b,#4a0d08)}
+.ruRc.p-ange{border-color:rgba(160,210,255,.6)}.ruRc.p-ange i{color:#fff;background:radial-gradient(circle at 35% 30%,#d8ecff,#5a8ac8)}
+.ruRc.p-boutique i{background:radial-gradient(circle at 35% 30%,#fff3c8,#c99a3a)}
+.ruRc.syn{border-color:rgba(255,154,208,.5)}.ruRc.syn i{color:#fff;background:radial-gradient(circle at 35% 30%,#ffc8e8,#a04a80)}
+.ruRc.unk{opacity:.45;filter:grayscale(1)}
+
+/* la carte de l'étage */
+.ruPath{gap:0;padding:6px 10px;background:rgba(10,8,6,.55);border:1px solid rgba(226,176,74,.35);width:max-content;max-width:100%;flex-wrap:wrap}
+.ruPath em{width:12px;height:1px;background:rgba(226,176,74,.5)}
+.ruPath span{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;background:color-mix(in srgb,var(--c,#888) 55%,#120c08);box-shadow:0 0 0 1px var(--c,#888);text-shadow:0 0 2px #000}
+.ruPath span.done{opacity:.7}
+.ruPath span.now{width:22px;height:22px;box-shadow:0 0 0 2px #fff3c8,0 0 12px var(--c);animation:ruNow 1.4s ease-in-out infinite}
+.ruPath span.next{width:10px;height:10px;background:rgba(40,30,20,.8);box-shadow:0 0 0 1px rgba(226,176,74,.5)}
+.ruPath span.boss{width:22px;height:22px;font-size:14px;color:#ffd24a;background:rgba(60,20,10,.85);box-shadow:0 0 0 1px #ffb040}
+.ruPath .fork{display:flex;flex-direction:column;gap:3px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none}
+.ruPath span.opt{width:16px;height:16px;font-size:10px;animation:ruNow 1s ease-in-out infinite}
+
+/* le coup chargé et l'enchaînement */
+.ruCharge{--p:0%;position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;pointer-events:none;background:conic-gradient(#ffd27a var(--p),rgba(20,15,10,.5) var(--p));-webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px)}
+.ruCharge.ready{background:#fff3c8;filter:drop-shadow(0 0 8px #ffd27a);animation:ruNow .4s ease-in-out infinite}
+.ruCombo{--t:1;position:absolute;right:24px;top:42%;text-align:right;pointer-events:none;color:#fff3dc;text-shadow:0 0 6px #000,0 2px 4px #000}
+.ruCombo b{display:block;font-size:44px;font-weight:normal;line-height:1;letter-spacing:.02em}
+.ruCombo small{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--or2)}
+.ruCombo::after{content:"";display:block;margin:6px 0 0 auto;height:3px;width:calc(var(--t) * 120px);background:linear-gradient(90deg,transparent,var(--or2))}
+.ruCombo.hot b{color:#ffd24a;text-shadow:0 0 14px rgba(255,180,40,.8),0 2px 4px #000}
+.ruCombo.mile b{animation:ruPop .45s ease-out}
+.ruCombo.brk{animation:ruBrk .5s ease-out}
+@keyframes ruBrk{0%{opacity:1;filter:brightness(2) hue-rotate(-40deg)}100%{opacity:0}}
+.ruNums b.gold{font-size:22px;color:#ffd24a}
+
+.ruKey{display:inline-block;width:10px;height:16px;margin:0 4px 0 8px;vertical-align:-2px;background:linear-gradient(#ffe7a0,#c9902a);clip-path:polygon(30% 0,70% 0,70% 30%,55% 38%,55% 60%,80% 60%,80% 72%,55% 72%,55% 84%,75% 84%,75% 96%,45% 100%,45% 38%,30% 30%)}
+.ruAct .ruRing{background:conic-gradient(#9fd8ff var(--p),rgba(10,8,6,.75) var(--p))}
+.ruAct.ready svg{stroke:#cfeaff;filter:drop-shadow(0 0 5px rgba(160,210,255,.9))}
+.ruNums b.heal{font-size:22px;color:#8aff9a}
+
+/* la fiche de fin */
+.ruSheet{margin:6px auto 14px;max-width:720px}
+.ruSheetG{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ruSheetG div{padding:8px 6px;background:rgba(14,11,8,.7);border:1px solid rgba(226,176,74,.35);text-align:center}
+.ruSheetG b{display:block;font-size:22px;font-weight:normal;color:#fff3dc}
+.ruSheetG small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--or2)}
+.ruSheetK{margin:10px 0 0;color:#ff9a80;letter-spacing:.12em}
+.ruSheetR{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
+.ruSheetR span{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#2a2016;background:radial-gradient(circle at 35% 30%,#fff,#d8ccb4);box-shadow:0 0 0 1px var(--or)}
+.ruSheetR span.p-diable{color:#ffd8cc;background:radial-gradient(circle at 35% 30%,#c0392b,#4a0d08)}
+.ruSheetR span.p-ange{color:#fff;background:radial-gradient(circle at 35% 30%,#d8ecff,#5a8ac8)}
+.ruSheetR span.p-maudit,.ruRelics span.p-maudit{color:#f0d8ff;background:radial-gradient(circle at 35% 30%,#8a4ac8,#2a0a4a);box-shadow:0 0 0 1px #c08aff}
+.ruSheetP{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:10px}
+.ruSheetP i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+/* l'inventaire tenu et les flèches */
+.ruInv{position:absolute;inset:8% 10%;overflow:auto;padding:18px 22px;background:rgba(10,8,6,.88);border:1px solid rgba(226,176,74,.5);z-index:5}
+.ruInv h3{margin:0 0 12px;font-weight:normal;letter-spacing:.25em;text-transform:uppercase;color:var(--or2);font-size:15px}
+.ruArrows{position:absolute;inset:0;pointer-events:none}
+.ruArrows i{position:absolute;left:0;top:0;width:0;height:0;border-left:22px solid #ff5a3a;border-top:13px solid transparent;border-bottom:13px solid transparent;filter:drop-shadow(0 0 6px rgba(255,80,50,.9));animation:ruNow .35s ease-in-out infinite}
+.ruArrows i.p{border-left-color:#ffb040;border-left-width:16px;border-top-width:9px;border-bottom-width:9px;filter:drop-shadow(0 0 5px rgba(255,170,60,.9))}   /* un tir qui arrive */
+.ruRc.p-maudit{border-color:rgba(192,138,255,.6)}.ruRc.p-maudit i{color:#f0d8ff;background:radial-gradient(circle at 35% 30%,#8a4ac8,#2a0a4a)}
+.ruRcH.p-maudit{color:#c08aff}.ruRcH.p-actif{color:#9fd8ff}
+
+/* ---- 0.10 : des menus ornés (cadres d'or, méandre grec, médaillons, entrée en cascade) */
+.ruLogo{position:relative;font-size:26px}
+.ruLogo span{background:linear-gradient(100deg,#d8b46a 0%,#fffaf0 18%,#d8b46a 36%,#a87a30 60%,#f6dca0 80%,#d8b46a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ruShim 7s linear infinite}
+.ruLogo::after{content:"";position:absolute;left:4%;right:12%;top:52%;height:2px;background:#0e0a07;clip-path:polygon(0 40%,18% 60%,30% 10%,47% 90%,61% 30%,74% 70%,88% 20%,100% 55%,100% 100%,0 100%);opacity:.85;pointer-events:none}
+@keyframes ruShim{to{background-position:-250% 0}}
+.ruTab.on::before{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;background:var(--or);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 8px rgba(255,190,80,.9)}
+.ruMenuBody .ruPanel,.ruOver .ruPanel{position:relative;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%23e2b04a' stroke-width='1.2'%3E%3Cpath d='M1 33V1H33'/%3E%3Cpath d='M5 29V5H29' stroke-opacity='.5'/%3E%3Cpath d='M9 9c6 0 10 4 10 10M9 9c0 6 4 10 10 10' stroke-opacity='.8'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.2' fill='%23e2b04a'/%3E%3C/svg%3E") left 6px top 6px/30px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%23e2b04a' stroke-width='1.2'%3E%3Cpath d='M1 33V1H33'/%3E%3Cpath d='M5 29V5H29' stroke-opacity='.5'/%3E%3Cpath d='M9 9c6 0 10 4 10 10M9 9c0 6 4 10 10 10' stroke-opacity='.8'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.2' fill='%23e2b04a'/%3E%3C/svg%3E") right 6px top 6px/30px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%23e2b04a' stroke-width='1.2'%3E%3Cpath d='M1 33V1H33'/%3E%3Cpath d='M5 29V5H29' stroke-opacity='.5'/%3E%3Cpath d='M9 9c6 0 10 4 10 10M9 9c0 6 4 10 10 10' stroke-opacity='.8'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.2' fill='%23e2b04a'/%3E%3C/svg%3E") left 6px bottom 6px/30px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%23e2b04a' stroke-width='1.2'%3E%3Cpath d='M1 33V1H33'/%3E%3Cpath d='M5 29V5H29' stroke-opacity='.5'/%3E%3Cpath d='M9 9c6 0 10 4 10 10M9 9c0 6 4 10 10 10' stroke-opacity='.8'/%3E%3C/g%3E%3Ccircle cx='9' cy='9' r='2.2' fill='%23e2b04a'/%3E%3C/svg%3E") right 6px bottom 6px/30px no-repeat,
+  radial-gradient(120% 60% at 30% 0%,rgba(255,226,160,.07),transparent 60%),
+  repeating-linear-gradient(118deg,transparent 0 46px,rgba(226,176,74,.025) 46px 47px,transparent 47px 120px),
+  linear-gradient(160deg,rgba(26,19,13,.9),rgba(12,9,7,.9));
+  border:1px solid rgba(226,176,74,.55);box-shadow:inset 0 0 0 4px rgba(10,8,5,.85),inset 0 0 0 5px rgba(226,176,74,.28),0 18px 40px rgba(0,0,0,.55);padding:26px 28px}
+.ruMenuBody .ruPanel>h3:first-child{display:flex;align-items:center;gap:14px;margin:-4px 0 6px;padding-bottom:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 11H23V1H4V8H17V4H9' fill='none' stroke='%23e2b04a' stroke-width='1.3' stroke-opacity='.75'/%3E%3C/svg%3E") left bottom/24px 12px repeat-x;font-size:15px}
+.ruPanel>h3{color:#f3d692;text-shadow:0 0 14px rgba(255,190,80,.35)}
+.ruMenuBody .ruPanel>*{animation:ruUpIn .38s cubic-bezier(.2,.8,.2,1) both}
+.ruUps>*,.ruChars>*,.ruCodex>*,.ruRcs>*{animation:ruUpIn .4s cubic-bezier(.2,.8,.2,1) both}
+.ruUps>*:nth-child(1),.ruChars>*:nth-child(1),.ruCodex>*:nth-child(1),.ruRcs>*:nth-child(1){animation-delay:0.03s}.ruUps>*:nth-child(2),.ruChars>*:nth-child(2),.ruCodex>*:nth-child(2),.ruRcs>*:nth-child(2){animation-delay:0.06s}.ruUps>*:nth-child(3),.ruChars>*:nth-child(3),.ruCodex>*:nth-child(3),.ruRcs>*:nth-child(3){animation-delay:0.09s}.ruUps>*:nth-child(4),.ruChars>*:nth-child(4),.ruCodex>*:nth-child(4),.ruRcs>*:nth-child(4){animation-delay:0.12s}.ruUps>*:nth-child(5),.ruChars>*:nth-child(5),.ruCodex>*:nth-child(5),.ruRcs>*:nth-child(5){animation-delay:0.15s}.ruUps>*:nth-child(6),.ruChars>*:nth-child(6),.ruCodex>*:nth-child(6),.ruRcs>*:nth-child(6){animation-delay:0.18s}.ruUps>*:nth-child(7),.ruChars>*:nth-child(7),.ruCodex>*:nth-child(7),.ruRcs>*:nth-child(7){animation-delay:0.21s}.ruUps>*:nth-child(8),.ruChars>*:nth-child(8),.ruCodex>*:nth-child(8),.ruRcs>*:nth-child(8){animation-delay:0.24s}.ruUps>*:nth-child(9),.ruChars>*:nth-child(9),.ruCodex>*:nth-child(9),.ruRcs>*:nth-child(9){animation-delay:0.27s}.ruUps>*:nth-child(10),.ruChars>*:nth-child(10),.ruCodex>*:nth-child(10),.ruRcs>*:nth-child(10){animation-delay:0.30s}.ruUps>*:nth-child(11),.ruChars>*:nth-child(11),.ruCodex>*:nth-child(11),.ruRcs>*:nth-child(11){animation-delay:0.33s}.ruUps>*:nth-child(12),.ruChars>*:nth-child(12),.ruCodex>*:nth-child(12),.ruRcs>*:nth-child(12){animation-delay:0.36s}.ruUps>*:nth-child(13),.ruChars>*:nth-child(13),.ruCodex>*:nth-child(13),.ruRcs>*:nth-child(13){animation-delay:0.39s}.ruUps>*:nth-child(14),.ruChars>*:nth-child(14),.ruCodex>*:nth-child(14),.ruRcs>*:nth-child(14){animation-delay:0.42s}.ruUps>*:nth-child(15),.ruChars>*:nth-child(15),.ruCodex>*:nth-child(15),.ruRcs>*:nth-child(15){animation-delay:0.45s}.ruUps>*:nth-child(16),.ruChars>*:nth-child(16),.ruCodex>*:nth-child(16),.ruRcs>*:nth-child(16){animation-delay:0.48s}
+@keyframes ruUpIn{from{opacity:0;transform:translateY(10px)}}
+/* l'Atelier : des tablettes qui s'éclairent au survol */
+.ruUp{position:relative;overflow:hidden;border-color:rgba(226,176,74,.28);border-left:3px solid rgba(226,176,74,.55);background:linear-gradient(90deg,rgba(255,226,160,.06),rgba(255,240,200,.015) 60%)}
+.ruUp::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,236,190,.12) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s;pointer-events:none}
+.ruUp:hover::after,.ruUp:focus-within::after{transform:translateX(100%)}
+.ruUp:hover,.ruUp:focus-within{border-left-color:var(--or2);background:linear-gradient(90deg,rgba(255,226,160,.11),rgba(255,240,200,.03) 60%)}
+.ruUp em i.on{box-shadow:0 0 6px rgba(255,200,90,.8)}
+.ruUp button:not(:disabled){clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);padding:7px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,80,20,.5)}
+.ruUp button:not(:disabled):hover{filter:brightness(1.12)}
+/* les héros : un médaillon de marbre, un cadenas pour ceux qui restent à gagner */
+.ruChar{position:relative;background:linear-gradient(170deg,rgba(255,236,190,.06),rgba(10,8,5,.35));transition:transform .15s,border-color .15s,box-shadow .15s}
+.ruChar:hover,.ruChar:focus{transform:translateY(-3px);border-color:var(--or2);box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 1px rgba(255,220,150,.25)}
+.ruMed2{align-self:flex-start;width:38px;height:38px;margin-bottom:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;color:#3a2a14;background:radial-gradient(circle at 35% 30%,#fffaf0,#d9cdb5 60%,#a89878);box-shadow:0 0 0 2px #c9932f,0 0 0 4px rgba(10,8,5,.8),0 0 0 5px rgba(226,176,74,.5),0 4px 10px rgba(0,0,0,.5)}
+.ruChar.on .ruMed2{box-shadow:0 0 0 2px #ffe08a,0 0 0 4px rgba(10,8,5,.8),0 0 0 5px #e2b04a,0 0 16px rgba(255,200,90,.7)}
+.ruChar.lock .ruMed2{filter:grayscale(1) brightness(.6)}
+.ruChar.lock::after{content:"";position:absolute;right:12px;top:14px;width:16px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18'%3E%3Cpath d='M4 8V5a4 4 0 0 1 8 0v3' fill='none' stroke='%23ff9f5a' stroke-width='1.6'/%3E%3Crect x='1.5' y='8' width='13' height='9' rx='1.5' fill='%23ff9f5a'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
+.ruChar.lock{opacity:.72}
+/* le bouton Descendre : des lauriers de chaque côté, une lueur qui respire */
+.ruGoB{position:relative;overflow:visible;animation:ruBreath 3.2s ease-in-out infinite}
+.ruGoB::before,.ruGoB::after{content:"";position:absolute;top:50%;width:30px;height:40px;margin-top:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='40' viewBox='0 0 30 40'%3E%3Cg fill='%23e2b04a'%3E%3Cpath d='M24 38C10 32 6 20 9 4' fill='none' stroke='%23e2b04a' stroke-width='1.4'/%3E%3Cellipse cx='9' cy='9' rx='2.6' ry='5.5' transform='rotate(-20 9 9)'/%3E%3Cellipse cx='14' cy='12' rx='2.4' ry='5' transform='rotate(40 14 12)'/%3E%3Cellipse cx='8' cy='18' rx='2.6' ry='5.5' transform='rotate(-35 8 18)'/%3E%3Cellipse cx='14' cy='22' rx='2.4' ry='5' transform='rotate(50 14 22)'/%3E%3Cellipse cx='11' cy='28' rx='2.6' ry='5.5' transform='rotate(-55 11 28)'/%3E%3Cellipse cx='18' cy='31' rx='2.4' ry='5' transform='rotate(65 18 31)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.ruGoB::before{left:-38px}
+.ruGoB::after{right:-38px;transform:scaleX(-1)}
+@keyframes ruBreath{50%{box-shadow:0 0 0 1px rgba(255,240,196,.6),0 0 34px rgba(255,190,80,.45),0 8px 24px rgba(0,0,0,.5)}}
+.ruPlay .ruGoB{margin-left:40px}
+.ruPlay.ruSober{align-items:center;text-align:center;margin:auto;gap:18px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ruPlay.ruSober .ruGoB{margin:14px 0 0}
+.ruSoberT{margin:0!important;font:400 clamp(54px,8vw,120px)/1 Georgia,serif!important;letter-spacing:.32em!important;padding-left:.32em!important;text-transform:uppercase;background:linear-gradient(#fffaf0 30%,#c9b48e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))}
+.ruSober .ruKicker::before,.ruSober .ruKicker::after{content:"";display:inline-block;width:46px;height:1px;margin:0 16px;vertical-align:middle;background:var(--or)}
+/* la route : des tablettes de pierre, une colonne par profondeur */
+.ruRoute{gap:8px;align-items:flex-start}
+.ruCol{display:flex;flex-direction:column;gap:6px}
+.ruRoute .ruCol div{position:relative;width:92px;min-height:58px;padding:8px 9px 7px;background:linear-gradient(170deg,rgba(40,31,22,.75),rgba(10,8,5,.6));border:1px solid rgba(226,176,74,.2);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.ruRoute .ruCol div.on{border-color:rgba(226,176,74,.6)}
+.ruRoute .ruCol div.won{background:linear-gradient(170deg,rgba(226,176,74,.22),rgba(40,30,15,.6))}
+.ruRoute .ruCol div.won::after{content:"";position:absolute;right:5px;top:5px;width:14px;height:19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='40' viewBox='0 0 30 40'%3E%3Cg fill='%23e2b04a'%3E%3Cpath d='M24 38C10 32 6 20 9 4' fill='none' stroke='%23e2b04a' stroke-width='1.4'/%3E%3Cellipse cx='9' cy='9' rx='2.6' ry='5.5' transform='rotate(-20 9 9)'/%3E%3Cellipse cx='14' cy='12' rx='2.4' ry='5' transform='rotate(40 14 12)'/%3E%3Cellipse cx='8' cy='18' rx='2.6' ry='5.5' transform='rotate(-35 8 18)'/%3E%3Cellipse cx='14' cy='22' rx='2.4' ry='5' transform='rotate(50 14 22)'/%3E%3Cellipse cx='11' cy='28' rx='2.6' ry='5.5' transform='rotate(-55 11 28)'/%3E%3Cellipse cx='18' cy='31' rx='2.4' ry='5' transform='rotate(65 18 31)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.ruRoute .ruCol div.alt{border-style:dashed}
+.ruRoute .ruCol div.alt.on{border-style:solid;border-color:rgba(127,200,214,.6)}
+.ruRoute .ruCol div.alt b{color:#9fd8e0}
+.ruRoute b{font-size:18px;line-height:1}
+.ruRoute b small{font-size:14px}
+.ruRoute .ruCol div:not(.on) span{letter-spacing:.3em;opacity:.6}
+.ruRoute .ruCol{width:auto;min-height:0;padding:0;border:0;background:none;opacity:1;clip-path:none}
+.ruRoute .ruCol div:not(.on){opacity:.55}
+
+.ruMenuBody .ruPanel>h3:first-child{padding-bottom:18px}
+.ruUp{justify-content:flex-start}.ruUp>div:nth-child(2){flex:1}
+.ruUpI{flex:none;width:34px;height:34px;padding:6px;fill:none;stroke:#e8c77a;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,236,190,.16),rgba(10,8,5,.6));box-shadow:0 0 0 1px rgba(226,176,74,.55),0 0 0 3px rgba(10,8,5,.7)}
+.ruUp.max .ruUpI{stroke:#fff3c8;box-shadow:0 0 0 1px #ffd27a,0 0 12px rgba(255,200,90,.6)}
+
+/* les duos et les légendaires */
+.ruCards{flex-wrap:wrap}
+.ruCard.duo{border-image:linear-gradient(135deg,var(--g),var(--g2)) 1;background:linear-gradient(160deg,color-mix(in srgb,var(--g) 18%,rgba(14,11,8,.92)),rgba(14,11,8,.92) 45%,color-mix(in srgb,var(--g2) 18%,rgba(14,11,8,.92)))}
+.ruCard.duo em{background:linear-gradient(90deg,var(--g),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ruCard.leg{box-shadow:0 0 0 1px #ffe08a,0 0 22px rgba(255,200,90,.45);animation:ruLeg 2.4s ease-in-out infinite}
+.ruCard.leg em{color:#ffe08a;letter-spacing:.3em}
+@keyframes ruLeg{50%{box-shadow:0 0 0 1px #fff3c8,0 0 34px rgba(255,210,110,.7)}}
+.ruCards:has(>:nth-child(4)) .ruCard{width:min(215px,44vw);padding-left:14px;padding-right:14px}
+
+/* 0.10 : les fins, les tablettes */
+.ruEnding{margin:12px auto 0;max-width:520px;padding:12px 16px;border:1px solid rgba(255,214,140,.45);background:linear-gradient(180deg,rgba(255,214,140,.1),transparent);display:flex;flex-direction:column;gap:5px;text-align:center}
+.ruEnding b{color:#f3d692;letter-spacing:.18em;text-transform:uppercase;font-size:14px}
+.ruEnding span{color:#e8dcc4;font-style:italic;line-height:1.45}
+.ruEnding small{color:#a89878;letter-spacing:.2em;font-size:10px}
+.ruEnding.e-vraie{border-color:#9fffd0;box-shadow:0 0 24px rgba(159,255,208,.25)}.ruEnding.e-vraie b{color:#bfffe4}
+.ruEnding.e-pacte,.ruEnding.e-maudite{border-color:rgba(255,90,70,.5)}.ruEnding.e-pacte b,.ruEnding.e-maudite b{color:#ff9a80}
+.ruEnding.e-grace{border-color:rgba(200,230,255,.6)}.ruEnding.e-grace b{color:#dff0ff}
+.ruTabl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:6px 0 14px}
+.ruTabl>div{padding:9px 11px;border:1px solid rgba(159,255,208,.25);background:rgba(10,14,12,.5);display:flex;flex-direction:column;gap:4px}
+.ruTabl>div b{color:#bfffe4;font-size:12px;letter-spacing:.08em}
+.ruTabl>div span{color:#d8ccb4;font-size:12px;line-height:1.4;font-style:italic}
+.ruTabl>div.lock{opacity:.4;border-style:dashed;align-items:center;justify-content:center;min-height:44px}
+
+/* la galerie (0.10) : le menu s'efface, une fiche à gauche, la statue à droite */
+.ruMenu.galOn{opacity:0;pointer-events:none;transition:opacity .25s}
+.ruGal{position:absolute;inset:0;display:flex;align-items:center;padding:0 5vw;pointer-events:none;z-index:6}
+.ruGal[hidden]{display:none}
+.ruGalCard{pointer-events:auto;max-width:min(380px,40vw);padding:22px 24px;background:linear-gradient(180deg,rgba(20,14,8,.82),rgba(12,9,6,.9));border:1px solid rgba(226,176,74,.45);box-shadow:0 0 0 4px rgba(10,8,5,.6),0 0 0 5px rgba(226,176,74,.25),0 18px 50px rgba(0,0,0,.5);animation:ruGalIn .35s ease-out}
+.ruGalCard em{font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+.ruGalCard h2{margin:6px 0 10px;font-weight:normal;font-size:26px;letter-spacing:.06em;color:var(--or2)}
+.ruGalCard p{font-size:14px;line-height:1.55;opacity:.9;margin:0 0 10px}
+.ruGalCard small{display:block;font-size:12px;letter-spacing:.1em;color:var(--or);opacity:.85}
+.ruGalNav{display:flex;gap:8px;margin-top:16px}
+.ruGalNav button{flex:0 0 auto;min-width:40px;padding:7px 12px;background:rgba(255,240,200,.05);border:1px solid rgba(226,176,74,.45);color:var(--or2);font:inherit;cursor:pointer}
+.ruGalNav button:hover,.ruGalNav button:focus-visible{background:rgba(226,176,74,.18);outline:none}
+.ruGalNav #ruGalX{flex:1}
+.ruGalHelp{display:block;margin-top:12px;font-style:normal;font-size:11px;opacity:.6}
+.ruCodex div[data-gal]{cursor:pointer;transition:background .15s,border-color .15s}
+.ruCodex div[data-gal]:hover,.ruCodex div[data-gal]:focus-visible{background:rgba(226,176,74,.12);border-color:rgba(226,176,74,.7);outline:none}
+@keyframes ruGalIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.ruGal{align-items:flex-end;padding:0 3vw 3vh}.ruGalCard{max-width:none;width:100%}}
+
+/* les cartes en 3D (0.10) : la table en perspective, la carte qui se retourne en arrivant, qui penche sous la souris avec un reflet d'or */
+.ruCards{perspective:1100px}
+.ruCard{transform-style:preserve-3d;transform:translateY(var(--lift,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .18s;will-change:transform}
+.ruCard.dealt{animation:ruDeal .62s cubic-bezier(.2,.8,.25,1.08) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+.ruCard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,236,190,.16) 45%,rgba(255,255,255,.28) 50%,rgba(255,236,190,.16) 55%,transparent 70%) no-repeat;background-size:250% 100%;background-position:var(--mx,120%) 0;opacity:0;transition:opacity .2s;mix-blend-mode:screen}
+.ruCard:hover::after,.ruCard:focus::after{opacity:1}
+.ruCard.dealt::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(226,176,74,.18) 0 2px,transparent 2px 9px),linear-gradient(180deg,#2a2016,#120e09);border:1px solid var(--g);backface-visibility:hidden;transform:rotateY(180deg);animation:ruBack .62s backwards;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes ruDeal{0%{opacity:0;transform:translateY(70px) rotateY(180deg) rotateZ(-6deg) scale(.8)}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotateY(0) rotateZ(0) scale(1)}}
+@keyframes ruBack{0%,45%{opacity:1}55%,100%{opacity:0}}
+.ruCardFly{position:absolute!important;margin:0;z-index:8;pointer-events:none;animation:ruFly .7s cubic-bezier(.5,0,.8,.4) forwards!important}
+.ruCardFly::after,.ruCardFly::before{display:none}
+@keyframes ruFly{0%{transform:scale(1);opacity:1;filter:brightness(1.4)}25%{transform:scale(1.08);opacity:1;filter:brightness(1.8)}100%{transform:translate(-30vw,-45vh) scale(.15) rotateZ(-12deg);opacity:0;filter:brightness(2)}}
+@media (prefers-reduced-motion:reduce){.ruCard.dealt,.ruCard.dealt::before,.ruCardFly{animation:none!important}.ruCard{transform:none!important}}
+.ruCard.leg.dealt{animation:ruDeal .62s cubic-bezier(.2,.8,.25,1.08) backwards,ruLeg 2.4s ease-in-out .9s infinite;animation-delay:calc(var(--i,0) * 90ms),.9s}
+.ruCard.meta{background:linear-gradient(160deg,rgba(40,26,8,.96),rgba(10,8,6,.96));box-shadow:0 0 0 1px var(--g),0 0 30px color-mix(in srgb,var(--g) 55%,transparent)}
+.ruCard.meta b{color:var(--g)}
+/* le sanctuaire : la bourse en haut, la fiche qui flotte au-dessus de ce qu'on regarde, le livre du Codex */
+.ruHubUi{position:absolute;inset:0;pointer-events:none;z-index:4}
+.ruHubUi .ruPurse{position:absolute;top:14px;right:18px}
+.ruHubHint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);margin:0;max-width:min(680px,90%);text-align:center;font:500 15px/1.4 Georgia,serif;color:#f3e6c8;text-shadow:0 1px 3px #000;letter-spacing:.02em}
+.ruHubTip{position:absolute;transform:translate(-50%,-100%);width:280px;padding:12px 16px 11px;background:linear-gradient(170deg,rgba(28,20,10,.94),rgba(10,8,6,.94));border:1px solid rgba(224,180,96,.7);border-radius:3px;box-shadow:0 8px 28px rgba(0,0,0,.55);text-align:center;animation:ruTipIn .18s ease-out}
+.ruHubTip b{display:block;font:600 16px/1.25 Georgia,serif;color:#f6d98e;letter-spacing:.04em}
+.ruHubTip span{display:block;margin:6px 0 8px;font:13px/1.4 Georgia,serif;color:#e8ddc6}
+.ruHubTip em{display:block;font:600 12px/1.3 Georgia,serif;font-style:normal;color:#ffe7a8;letter-spacing:.08em;text-transform:uppercase}
+.ruHubTip em kbd,.ruHubTip em .ruG{margin-right:4px}
+@keyframes ruTipIn{from{opacity:0;margin-top:8px}}
+.ruBook{background:radial-gradient(ellipse at center,rgba(20,14,6,.55),rgba(0,0,0,.82))}
+.ruBookIn{width:min(1000px,94%);max-height:80%;overflow:auto;animation:ruGalIn .3s ease-out}
+.ruBookIn .ruPanel{max-width:none;width:auto;margin:0}
+.ruBook .ruBtn{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.ruHubTip,.ruBookIn{animation:none}}
+/* accessibilité : grand texte, touches modifiables, bilan en pause */
+.ruView.ruBigText .ruHud,.ruView.ruBigText .ruHubTip,.ruView.ruBigText .ruCards,.ruView.ruBigText .ruMenuBody,.ruView.ruBigText #ruPause,.ruView.ruBigText .ruGalCard{zoom:1.2}
+.ruKeysSet{flex-wrap:wrap;gap:6px}
+.ruKeysSet button small{display:block;font-size:10px;opacity:.75;letter-spacing:.04em}
+.ruPauseSum{width:100%;text-align:center;color:var(--or2);letter-spacing:.04em;margin:0 0 8px}
+/* l'histoire du héros en fin de descente */
+.ruStory{max-width:min(640px,92%);margin:6px auto 4px;text-align:center}
+.ruStory p{margin:6px 0;font:italic 16px/1.5 Georgia,serif;color:#f1e4c4}
+.ruStory em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.ruStoryC{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.ruStoryC b{width:100%;font-weight:normal;letter-spacing:.12em;color:var(--or2)}
+.ruStoryC button{font:inherit;padding:8px 14px;background:rgba(30,22,10,.85);color:#f6e2b0;border:1px solid rgba(226,176,74,.6);cursor:pointer}
+.ruStoryC button:hover,.ruStoryC button:focus{background:rgba(70,50,18,.95);outline:none}
+.ruStoryC button.seen{opacity:.6}
+.ruTabl span i{color:var(--or2)}
+.ruEnding.e-heritier{border-color:rgba(255,226,160,.6)}.ruEnding.e-heritier b{color:#ffe2a0}
+.ruEnding.e-eclair{border-color:rgba(160,200,255,.6)}.ruEnding.e-eclair b{color:#cfe2ff}
+.ruEnding.e-solitaire{border-color:rgba(220,220,220,.5)}.ruEnding.e-solitaire b{color:#eee}
+.ruEnding.e-divin{border-color:rgba(255,240,180,.7);box-shadow:0 0 24px rgba(255,230,150,.25)}.ruEnding.e-divin b{color:#fff2c0}
+.ruEnding.e-carnage{border-color:rgba(200,60,50,.6)}.ruEnding.e-carnage b{color:#ff8a70}
+/* 0.10 : la plaque du héros refaite. Un médaillon de bronze, la vie dans un cadre à bouts arrondis, les esquives et les égides dessous */
+.ruP2{display:flex;align-items:center;gap:0;padding:0;background:none;border:0}
+.ruP2 .ruCoin{position:relative;z-index:2;flex:none;width:68px;height:68px;border-radius:50%;padding:4px;background:conic-gradient(from 180deg,#ffd27a var(--p),#3a1410 var(--p));box-shadow:0 0 0 2px #2a1a08,0 0 0 4px #c9932f,0 0 0 5px #2a1a08,0 6px 16px rgba(0,0,0,.7)}
+.ruP2 .ruCoin b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;font:normal 30px/1 Georgia,serif;color:#fff1c8;background:radial-gradient(circle at 38% 30%,#5a4630,#1c140c 70%);box-shadow:inset 0 0 0 1px rgba(255,210,120,.55),inset 0 -6px 12px rgba(0,0,0,.6);text-shadow:0 0 10px rgba(255,200,100,.6)}
+.ruP2 .ruPR{display:flex;flex-direction:column;gap:5px;margin-left:-14px;padding:6px 18px 6px 24px;background:linear-gradient(90deg,rgba(14,10,6,.85),rgba(14,10,6,.55) 80%,transparent);border-radius:0 30px 30px 0}
+.ruP2 .ruHname{display:flex;align-items:center;gap:10px;margin:0}
+.ruP2 .ruHname span{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#f3d9a0;text-shadow:0 1px 2px #000}
+.ruP2 .ruHp{width:min(380px,36vw);height:22px;transform:none;padding:3px;border-radius:14px;background:linear-gradient(#f6dc94,#a8701e 55%,#e8c070);box-shadow:0 0 0 1px #2a1a08,0 4px 10px rgba(0,0,0,.6)}
+.ruP2 .ruHpIn{border-radius:11px;background:linear-gradient(#1a0a0a,#2c1212)}
+.ruP2 .ruHp .ruLifeIn{border-radius:11px 0 0 11px;background:linear-gradient(#ff9a86,#e0303a 35%,#9a1018 75%,#62080e);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.ruP2 .ruHp .ruLifeLag{border-radius:11px 0 0 11px;background:linear-gradient(#fff6e0,#ffcf90)}
+.ruP2 .ruHp span{left:50%;transform:translate(-50%,-50%);font:normal 14px/1 Georgia,serif;letter-spacing:.08em}
+.ruP2 .ruUnder{display:flex;align-items:center;gap:14px;min-height:12px;padding-left:4px}
+.ruP2 .ruPips{gap:6px;padding:0;margin:0}
+.ruP2 .ruPips i{width:20px;height:7px;transform:skewX(-20deg);border:1px solid #c9932f;border-radius:2px}
+.ruP2 .ruPips i.fill{background:linear-gradient(90deg,rgba(226,176,74,.8) var(--p),rgba(20,15,10,.7) var(--p))}
+.ruAegis{display:flex;gap:4px}
+.ruAegis i{width:11px;height:13px;background:linear-gradient(#e8f4ff,#7fb0e0);clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%);filter:drop-shadow(0 0 3px rgba(150,200,255,.8))}
+.ruAegis i.st{background:linear-gradient(#e8d4b0,#8a6a44);filter:drop-shadow(0 0 3px rgba(200,160,112,.8))}
+.ruRelay{display:flex;gap:4px}
+.ruRelay i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:normal 11px/1 Georgia,serif;font-style:normal;color:#f3d9a0;background:linear-gradient(to top,#6b2a1c var(--f,100%),#1c140c var(--f,100%));box-shadow:0 0 0 1px #c9932f}
+.ruRelay i.cd{opacity:.45;filter:grayscale(.6)}
+.ruPlate.hit .ruCoin{box-shadow:0 0 0 2px #2a1a08,0 0 0 4px #ff5a3a,0 0 22px rgba(255,80,50,.9)}
+/* les capacités : des pièces de bronze ; la recharge assombrit l'icône comme une aiguille qui tourne, l'éclat d'or dit « prête » */
+.ruA2{gap:12px;padding-left:10px}
+.ruA2 .ruAb .ruRing{width:52px;height:52px;padding:3px;background:linear-gradient(145deg,#f0cd78,#8a5a1a 60%,#d8a850);box-shadow:0 0 0 1px #1a0f05,0 4px 10px rgba(0,0,0,.6)}
+.ruA2 .ruAb .ruRing::after{content:'';position:absolute;inset:3px;border-radius:50%;background:conic-gradient(transparent var(--p),rgba(6,4,2,.72) var(--p));pointer-events:none}
+.ruA2 .ruAb svg{padding:11px;stroke:#d8c8a0}
+.ruA2 .ruAb.ready .ruRing{background:linear-gradient(145deg,#fff2c0,#e2b04a 55%,#fff0b0);box-shadow:0 0 0 1px #1a0f05,0 0 14px rgba(255,210,110,.7)}
+.ruA2 .ruAb em{z-index:1;font:normal 14px/1 Georgia,serif}
+.ruA2 .ruAb b{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.ruA2 .ruRage .ruRing{background:linear-gradient(145deg,#ffb080,#a0300a 60%,#ff8a4a)}
+.ruA2 .ruAct .ruRing{background:linear-gradient(145deg,#cfeaff,#3a6a9a 60%,#9fd8ff)}
+
+.ruCine{position:absolute;left:0;right:0;bottom:12%;text-align:center;pointer-events:none;z-index:3;animation:ruCineIn 1.6s ease-out both}
+.ruCine b{display:block;font-size:clamp(26px,3.4vw,46px);font-weight:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--or2);text-shadow:0 0 18px rgba(255,190,80,.5),0 2px 4px #000}
+.ruCine span{display:block;max-width:640px;margin:12px auto 0;font-size:17px;line-height:1.5;color:#f3e6c8;text-shadow:0 1px 4px #000}
+.ruCine small{display:block;margin-top:10px;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--or)}
+@keyframes ruCineIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.ruSheetD{margin:8px auto 2px;max-width:420px;text-align:left}.ruSheetD>small{display:block;text-align:center;opacity:.7;margin-bottom:4px;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.ruSheetD p{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;margin:2px 0;font-size:12px}.ruSheetD i{height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}.ruSheetD i b{display:block;height:100%;border-radius:4px}.ruSheetD em{font-style:normal;text-align:right;opacity:.8}

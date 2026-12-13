@@ -1,0 +1,284 @@
+{
+  "id": "neodex.rupture",
+  "name": "Rupture",
+  "version": "1.0.0",
+  "author": "NDesumeur",
+  "description": "Rogue-lite d'action en 3D : treize héros de marbre, chacun avec ses trois armes et sa capacité, descendent dans un temple qui se reconstruit à chaque descente. Plus de six cents créatures et cent vingt gardiens sur vingt-quatre étages et cinq routes, huit dieux et plus de deux cents bienfaits, trois cents reliques, des familiers, des salles consacrées, des modes La Relève et Le Panthéon, dix fins et une musique qui passe des cloches à l'orchestre.",
+  "icon": "icon.png",
+  "entry": "index.js",
+  "view": "rupture",
+  "neobase": ">=4.4.0",
+  "type": "app",
+  "category": "Jeux",
+  "compatibility": [
+    "windows",
+    "linux"
+  ],
+  "syncMode": "fusion",
+  "mobile": false,
+  "gamepad": true,
+  "system": false,
+  "dependencies": {},
+  "sdk": "2.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "succes": [
+    {
+      "id": "premiere-salle",
+      "nom": "Premier éclat",
+      "texte": "Vider une salle du temple"
+    },
+    {
+      "id": "intouchable",
+      "nom": "Intouchable",
+      "texte": "Vider une salle sans prendre un seul coup"
+    },
+    {
+      "id": "insaisissable",
+      "nom": "Insaisissable",
+      "texte": "10 esquives parfaites en une descente"
+    },
+    {
+      "id": "elu",
+      "nom": "Élu des dieux",
+      "texte": "Porter 4 bénédictions du même dieu"
+    },
+    {
+      "id": "seuil",
+      "nom": "Au Seuil",
+      "texte": "Arriver devant la Gardienne du Seuil"
+    },
+    {
+      "id": "gardienne",
+      "nom": "Le Seuil est franchi",
+      "texte": "Vaincre la Gardienne du Seuil"
+    },
+    {
+      "id": "artisan",
+      "nom": "Artisan",
+      "texte": "Acheter une amélioration à l'Atelier"
+    },
+    {
+      "id": "atelier-complet",
+      "nom": "Maître de l'Atelier",
+      "texte": "Acheter toutes les améliorations de l'Atelier"
+    },
+    {
+      "id": "briseur",
+      "nom": "Briseur de statues",
+      "texte": "Briser 500 statues"
+    },
+    {
+      "id": "crypte",
+      "nom": "La Crypte",
+      "texte": "Descendre dans la Crypte d'obsidienne"
+    },
+    {
+      "id": "veilleur",
+      "nom": "Le Veilleur endormi",
+      "texte": "Vaincre le Veilleur d'obsidienne"
+    },
+    {
+      "id": "jardins",
+      "nom": "Les Jardins",
+      "texte": "Entrer dans les Jardins de bronze"
+    },
+    {
+      "id": "reine",
+      "nom": "Régicide",
+      "texte": "Vaincre la Reine de bronze"
+    },
+    {
+      "id": "sommet",
+      "nom": "Le Sommet",
+      "texte": "Monter au Sommet d'or"
+    },
+    {
+      "id": "archonte",
+      "nom": "Le temple est vaincu",
+      "texte": "Vaincre l'Archonte d'or"
+    },
+    {
+      "id": "lance",
+      "nom": "Estoc",
+      "texte": "Gagner une descente avec la Lance de Délos"
+    },
+    {
+      "id": "marteau",
+      "nom": "Fracas",
+      "texte": "Gagner une descente avec le Marteau du Colosse"
+    },
+    {
+      "id": "eveil",
+      "nom": "Arme éveillée",
+      "texte": "Éveiller une arme au maximum"
+    },
+    {
+      "id": "ferveur-4",
+      "nom": "Fervent",
+      "texte": "Gagner une descente en Ferveur 4"
+    },
+    {
+      "id": "ferveur-16",
+      "nom": "Zélote",
+      "texte": "Gagner une descente en Ferveur 16"
+    },
+    {
+      "id": "ferveur-32",
+      "nom": "Ferveur absolue",
+      "texte": "Gagner une descente en Ferveur 32"
+    },
+    {
+      "id": "route",
+      "nom": "L'autre chemin",
+      "texte": "Prendre la seconde route : les Thermes, la Forge, le Labyrinthe ou la Bibliothèque"
+    },
+    {
+      "id": "variantes",
+      "nom": "Mille visages",
+      "texte": "Briser 50 variantes différentes (glacées, géantes, spectrales...)"
+    },
+    {
+      "id": "gardiens",
+      "nom": "Tueur de gardiens",
+      "texte": "Vaincre 8 gardiens différents"
+    },
+    {
+      "id": "heros-10",
+      "nom": "Le panthéon complet",
+      "texte": "Ouvrir les dix héros"
+    },
+    {
+      "id": "mini-gardien",
+      "nom": "Petit mais terrible",
+      "texte": "Vaincre un mini-gardien"
+    },
+    {
+      "id": "champion",
+      "nom": "Champion des champions",
+      "texte": "Briser une statue championne"
+    },
+    {
+      "id": "coffre-or",
+      "nom": "Trésor du temple",
+      "texte": "Ouvrir un coffre d'or"
+    },
+    {
+      "id": "maudit",
+      "nom": "Malédiction acceptée",
+      "texte": "Prendre une relique maudite"
+    },
+    {
+      "id": "enchainement",
+      "nom": "Sans répit",
+      "texte": "Faire un enchaînement de 100 coups"
+    },
+    {
+      "id": "familier",
+      "nom": "Premier compagnon",
+      "texte": "Recevoir un familier"
+    },
+    {
+      "id": "synergie",
+      "nom": "Alchimie divine",
+      "texte": "Réunir deux reliques qui forment une synergie"
+    },
+    {
+      "id": "pacte",
+      "nom": "Marché avec le diable",
+      "texte": "Prendre une relique au diable"
+    },
+    {
+      "id": "ange",
+      "nom": "Touché par la grâce",
+      "texte": "Recevoir une relique de l'ange"
+    },
+    {
+      "id": "codex",
+      "nom": "Le Codex complet",
+      "texte": "Rencontrer toutes les statues du temple"
+    },
+    {
+      "id": "legende",
+      "nom": "Légende du temple",
+      "texte": "Briser 10 000 statues"
+    },
+    {
+      "id": "coeur",
+      "nom": "Le cœur s'arrête",
+      "texte": "Vaincre le Cœur du temple, au fond des Abysses"
+    },
+    {
+      "id": "astre",
+      "nom": "Étoile éteinte",
+      "texte": "Vaincre l'Astre déchu, au Ciel brisé"
+    },
+    {
+      "id": "neant",
+      "nom": "Au-delà du Néant",
+      "texte": "Vaincre le Néant, dans la Faille"
+    },
+    {
+      "id": "trinite",
+      "nom": "Les trois fins",
+      "texte": "Vaincre le Cœur, l'Astre et le Néant"
+    },
+    {
+      "id": "nerea",
+      "nom": "La danse du temple",
+      "texte": "Gagner une descente avec Néréa"
+    },
+    {
+      "id": "thoros",
+      "nom": "Le rempart",
+      "texte": "Gagner une descente avec Thoros"
+    },
+    {
+      "id": "reliques",
+      "nom": "Le collectionneur",
+      "texte": "Porter 6 reliques dans une même descente"
+    },
+    {
+      "id": "arc",
+      "nom": "La flèche d'Artémis",
+      "texte": "Gagner une descente avec l'Arc d'Artémis"
+    },
+    {
+      "id": "fouet",
+      "nom": "Le fouet d'Hécate",
+      "texte": "Gagner une descente avec le Fouet d'Hécate"
+    },
+    {
+      "id": "cestes",
+      "nom": "Le pugiliste",
+      "texte": "Gagner une descente avec les Cestes de bronze"
+    },
+    {
+      "id": "trident",
+      "nom": "Le maître des eaux",
+      "texte": "Gagner une descente avec le Trident de Poséidon"
+    }
+  ],
+  "records": [
+    {
+      "id": "salles",
+      "nom": "Salle la plus profonde",
+      "sens": "haut",
+      "format": "nombre"
+    },
+    {
+      "id": "victoire",
+      "nom": "Victoire la plus rapide",
+      "sens": "bas",
+      "format": "nombre",
+      "unite": "s"
+    },
+    {
+      "id": "ferveur",
+      "nom": "Ferveur la plus haute vaincue",
+      "sens": "haut",
+      "format": "nombre"
+    }
+  ]
+}
