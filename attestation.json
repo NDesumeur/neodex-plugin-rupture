@@ -1,0 +1,9 @@
+{
+  "pluginId": "neodex.rupture",
+  "repo": "NDesumeur/neodex-plugin-rupture",
+  "version": "1.0.0",
+  "sha256": "e501d90b9b95bddb8e4474dc0ad73ab9438e2dd6b263c6fb0e586d46fdf16667",
+  "approvedAt": "2026-12-14T00:08:28.674Z",
+  "neobase": ">=4.4.0",
+  "signature": "EGQoMuN+fw28QDRTh7t+lm/sTu9f/KwusLpZR9OLYOZrc09Wx2dhKl09X/SVONYfbE+lEDDfGEIVxk6AeIrMAw=="
+}
