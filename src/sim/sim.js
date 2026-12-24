@@ -61,7 +61,7 @@ export function newRun(seed = 1, meta = {}) {
     run: { floor: meta.start ?? [0, 0, FLOOR_IDX('thermes'), FLOOR_IDX('agora'), FLOOR_IDX('vergers'), FLOOR_IDX('port')][(seed >>> 0) % 6], room: 0, bless: {}, slots: {}, relics: {}, weapon, W: WEAPONS[weapon], hero, C, ferveur: fv, F: ferveurMods(fv, meta.fvPick), mode: MODES[meta.mode] ? meta.mode : 'normal', wins: meta.wins || 0, finals: { ...(meta.finals || {}) },
       dmgMul: (1 + lv('tranchant') * 0.04) * (1 + (meta.eveil?.[weapon] || 0) * 0.06) * (C.dmg || 1), takenMul: (1 - lv('peau') * 0.03) * C.taken, dodgeMul: (1 - lv('agilite') * 0.08) * C.dodgeCd, elanMul: (1 + lv('elan') * 0.12) * C.elan,
       shieldCd: 1 - lv('bouclier') * 0.08, shieldDmg: 1 + lv('bouclier') * 0.1, healMul: 0.75 * (MODES[meta.mode]?.heal || 1) * (1 + lv('ambroisie') * 0.12) * (1 - ferveurMods(fv, meta.fvPick).soin),
-      revive: lv('souffle') + (meta.mode === 'histoire' ? 2 : 0), luck: lv('faveur'), rerolls: lv('relance'), dustMul: (1 + lv('prospecteur') * 0.12) * (1 + fv * 0.06) * (MODES[meta.mode]?.dust || 1),
+      revive: lv('souffle') || meta.mode === 'histoire' ? 1 : 0, reviveHp: [0.35, 0.35, 0.5, 0.65][lv('souffle')], /* un seul second souffle : les niveaux 2 et 3 rendent plus de vie */ luck: lv('faveur'), rerolls: lv('relance'), dustMul: (1 + lv('prospecteur') * 0.12) * (1 + fv * 0.06) * (MODES[meta.mode]?.dust || 1),
       maxHp, beaten: meta.beaten || {}, tabs: [], tabKnown: meta.tablets || {}, tabFloor: {}, dust: 0, titan: 0, kills: 0, rooms: 0, choice: null, path: [], foeDmg: 1, foeHp: 1 },
     hero: { x: 0, z: 7, vx: 0, vz: 0, face: Math.PI, hp: maxHp, st: 'free', t: 0, k: 0, buf: 0, dx: 0, dz: 1, inv: 0, dcd: 0, dch: C.dch, rage: 0, pcd: 0, scd: 0,
       shield: true, hits: [], perfectDone: false, ax: 0, az: -1, sw: false, tf: 0, elanT: 0, elan: false, hitN: 0, dhit: [] },
@@ -357,7 +357,7 @@ function heroHit(S, dmg, fx, fz, src, aff) {
   if (H.hp <= 0 && S.run.C.revenue && (S.room.rev || 0) < (S.run.C.revenue2 ? 2 : 1) && S.room.rev !== true) { S.room.rev = (S.room.rev || 0) + 1; H.hp = 1; H.inv = 90; ev(S, 'revive', { x: H.x, z: H.z }); }   // Eurydice : une fois par salle
   if (H.hp <= 0 && bval(S, 'aur_phenix') && !S.run.phenixUsed) { S.run.phenixUsed = true; H.hp = Math.round(S.run.maxHp * bval(S, 'aur_phenix') / 100); H.inv = 120; nova(S, H.x, H.z, 3.5, 30); ev(S, 'revive', { x: H.x, z: H.z }); return 'hit'; }
   if (H.hp <= 0) {
-    if (S.run.revive > 0) { S.run.revive--; H.hp = Math.round(S.run.maxHp * (syn(S, 'phenix') ? 1 : 0.35)); if (syn(S, 'phenix')) nova(S, H.x, H.z, 4, 40 * S.run.dmgMul); H.inv = 120; H.st = 'free'; ev(S, 'revive', { x: H.x, z: H.z }); return 'hit'; }
+    if (S.run.revive > 0) { S.run.revive--; H.hp = Math.round(S.run.maxHp * (syn(S, 'phenix') ? 1 : S.run.reviveHp || 0.35)); if (syn(S, 'phenix')) nova(S, H.x, H.z, 4, 40 * S.run.dmgMul); H.inv = 120; H.st = 'free'; ev(S, 'revive', { x: H.x, z: H.z }); return 'hit'; }
     if (S.run.relay?.length) { relayNext(S); return 'hit'; }
     H.st = 'dead'; H.t = 0; S.lost = true; ev(S, 'death', { x: H.x, z: H.z });
   } else if (!blocked) { H.st = 'hurt'; H.t = 0; }

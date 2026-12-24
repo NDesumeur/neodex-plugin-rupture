@@ -1202,7 +1202,7 @@ export const UPGRADES = {
   vigueur: { nom: 'Vigueur', txt: '+8 points de vie maximum par niveau.', cost: costs(20, 10) },
   tranchant: { nom: 'Tranchant', txt: '+4 % de dégâts par niveau.', cost: costs(30, 10) },
   peau: { nom: 'Peau de pierre', txt: '-3 % de dégâts reçus par niveau.', cost: costs(40, 8) },
-  souffle: { nom: 'Second souffle', txt: 'Une fois par descente et par niveau, tu te relèves avec 35 % de vie.', cost: [120, 600, 2400] },
+  souffle: { nom: 'Second souffle', txt: 'Une fois par descente, tu te relèves avec 35 % de vie (50 % au niveau 2, 65 % au niveau 3).', cost: [120, 600, 2400] },
   agilite: { nom: 'Agilité', txt: 'Ton esquive revient 8 % plus vite par niveau.', cost: costs(40, 5) },
   elan: { nom: 'Élan', txt: 'La frappe d\'élan (juste après une esquive) fait 12 % de plus par niveau.', cost: costs(45, 5) },
   bouclier: { nom: 'Bouclier affûté', txt: 'Le bouclier revient 8 % plus vite et frappe 10 % plus fort par niveau.', cost: costs(45, 5) },

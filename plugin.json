@@ -1,7 +1,7 @@
 {
   "id": "neodex.rupture",
   "name": "Rupture",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "NDesumeur",
   "description": "Rogue-lite d'action en 3D : treize héros de marbre, chacun avec ses trois armes et sa capacité, descendent dans un temple qui se reconstruit à chaque descente. Plus de six cents créatures et cent vingt gardiens sur vingt-quatre étages et cinq routes, huit dieux et plus de deux cents bienfaits, trois cents reliques, des familiers, des salles consacrées, des modes La Relève et Le Panthéon, dix fins et une musique qui passe des cloches à l'orchestre.",
   "icon": "icon.png",

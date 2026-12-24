@@ -371,7 +371,7 @@ export default async function (ctx) {
   }
   // ---- le sanctuaire : ce que fait chaque station quand on s'en approche (fiche) et quand on frappe ou appuie sur E (action)
   let hubNear = null;
-  const MODE_TXT = { histoire: ['Histoire', 'Pour découvrir le temple : les statues frappent deux fois moins fort, les soins sont plus grands, deux retours à la vie.'], normal: ['Normal', 'Le temple tel qu\'il est pensé.'], mythe: ['Mythe', 'Pour ceux que le temple n\'inquiète plus : statues plus fortes et plus résistantes, moins de soins, 50 % de poussière en plus.'] };
+  const MODE_TXT = { histoire: ['Histoire', 'Pour découvrir le temple : les statues frappent deux fois moins fort, les soins sont plus grands, un retour à la vie.'], normal: ['Normal', 'Le temple tel qu\'il est pensé.'], mythe: ['Mythe', 'Pour ceux que le temple n\'inquiète plus : statues plus fortes et plus résistantes, moins de soins, 50 % de poussière en plus.'] };
   const FV_PER = FERVEUR_MAX / FERVEUR.length;
   function hubTick(I) {
     const H = S.hero; let best = null, bd = 0.7;
